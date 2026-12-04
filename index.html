@@ -223,75 +223,120 @@ body.fake #grain,body.fake #leak,body.fake #spot,body.fake #vig{display:none}
 .stats small{display:block;font-size:13px;opacity:.7}
 .stats b{font-size:clamp(22px,3vw,32px);font-weight:900;white-space:nowrap}
 /* ── 뽑기 몰아보기: 인형뽑기 · 쿠지 · 카드깡 · 가챠 ── */
-.gacha{background:#fff6ea;color:#2a1c12}
-.gwrap{max-width:1100px;width:100%;display:flex;flex-direction:column;gap:22px}
-.ghd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.ghd h2{font-size:clamp(36px,6vw,64px)}
-.ghd p{margin:0;color:#8a6f58}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.tile{background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 30px -20px #6b3a1a55}
-.tile .gbx{position:relative;height:clamp(150px,26vh,220px);border-radius:12px;overflow:hidden;display:grid;place-items:center}
-.tile h3{font-size:17px;letter-spacing:-.01em}
-.tile p{margin:0;font-size:13px;color:#8a6f58}
-.tile .res{font-weight:900;font-size:20px;color:#d2463c;opacity:0;transition:opacity .3s}
-.gacha.run .tile .res{opacity:1;transition-delay:calc(var(--d) + 1.5s)}
-/* 인형뽑기 */
-.t1 .gbx{background:linear-gradient(#eaf7ff,#d6eeff)}
-.t1 .cw{position:absolute;top:-60px;left:50%;margin-left:-20px;width:40px;height:90px}
-.t1 .cw::before{content:"";position:absolute;left:19px;top:0;width:2px;height:60px;background:#7b8794}
-.t1 .cw svg{position:absolute;bottom:0;left:0;width:40px}
-.t1 .pp{position:absolute;bottom:8px;left:50%;margin-left:-28px;width:56px}
-.gacha.run .t1 .cw{animation:cdrop 1.5s var(--d) ease-in-out forwards}
-.gacha.run .t1 .pp{animation:clift 1.5s var(--d) ease-in-out forwards}
-@keyframes cdrop{0%{transform:none}40%,55%{transform:translateY(calc(var(--h) - 90px))}100%{transform:none}}
-@keyframes clift{0%,55%{transform:none}100%{transform:translateY(calc(90px - var(--h)))}}
-/* 쿠지 */
-.t2 .gbx{background:#f4ede3;perspective:600px}
-.kt{position:relative;width:46%;aspect-ratio:5/6}
-.kt .in3{position:absolute;inset:14% 0 0;background:#fffdf8;border:2px solid #eadcc6;border-radius:6px;display:grid;place-items:center;font:900 clamp(30px,4vw,44px) "Noto Serif KR",serif;color:#d2463c}
-.kt .cv{position:absolute;inset:14% 0 0;border-radius:6px;background:repeating-linear-gradient(-45deg,#ff8a5b 0 8px,#ff9a70 8px 16px);transform-origin:top;backface-visibility:hidden;display:grid;place-items:center;color:#fff;font:900 13px "Noto Serif KR",serif}
-.kt .tb{position:absolute;inset:0 0 auto;height:16%;background:#ff8a5b;border-radius:6px 6px 0 0;border-bottom:2px dotted #fff}
-.gacha.run .kt .tb{animation:tear .5s calc(var(--d) + .2s) cubic-bezier(.5,-.4,.6,1) forwards}
-.gacha.run .kt .cv{animation:flipup .6s calc(var(--d) + .75s) cubic-bezier(.3,1.25,.5,1) forwards}
-@keyframes tear{to{transform:translate(-30%,-170%) rotate(-30deg);opacity:0}}
-@keyframes flipup{to{transform:rotateX(176deg)}}
-/* 카드깡 */
-.t3 .gbx{background:#141625;perspective:700px}
-.cd{position:relative;width:42%;aspect-ratio:63/88}
-.cd .c3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(0)}
-.cd .f{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden}
-.cd .bk{background:radial-gradient(circle,#7fa0ff 0 14%,#2a3f9a 15% 22%,#3557d1 23%);box-shadow:inset 0 0 0 4px #1d2c74}
-.cd .fr{transform:rotateY(180deg);background:#f2c94c;padding:4px}
-.cd .fr div{height:100%;border-radius:5px;background:linear-gradient(160deg,#fbe6a7,#f6d27a);display:grid;place-items:center;font:900 12px "Noto Sans KR";color:#2a2410;text-align:center;position:relative;overflow:hidden}
-.cd .fr div::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ff8bd866 32%,#8bf3ff77 44%,#fff6a866 56%,transparent 70%);background-size:300% 300%;mix-blend-mode:color-dodge;animation:holo 2.4s linear infinite}
-@keyframes holo{0%{background-position:100% 50%}100%{background-position:0% 50%}}
-.cd .pk{position:absolute;inset:-6% -10%;border-radius:5px;background:linear-gradient(135deg,#ff5f6d,#ffc371 45%,#7b6cff);display:grid;place-items:center;font:400 15px/1 "Anton",sans-serif;color:#fff;text-align:center}
-.gacha.run .cd .pk{animation:packoff .7s calc(var(--d) + .25s) cubic-bezier(.5,0,.3,1) forwards}
-.gacha.run .cd .c3{animation:cflip .8s calc(var(--d) + .9s) cubic-bezier(.3,1.2,.4,1) forwards}
-@keyframes packoff{30%{transform:translateY(-6%)}100%{transform:translateY(130%);opacity:0}}
-@keyframes cflip{to{transform:rotateY(180deg)}}
-/* 가챠 */
-.t4 .gbx{background:#e9f1ff}
-.gm{position:relative;width:62%;height:86%}
-.gm .dome{position:absolute;left:8%;right:8%;top:0;height:58%;border-radius:50% 50% 12px 12px;background:radial-gradient(circle at 35% 30%,#ffffffcc,#cfe2ff88 60%);border:3px solid #9fb6e0;overflow:hidden}
-.gm .dome i{position:absolute;width:26%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#ff8fb1 50%,#fff 50%);border:2px solid #0001}
-.gm .bd{position:absolute;left:0;right:0;bottom:0;height:44%;background:#e8483a;border-radius:10px;box-shadow:inset 0 -6px 0 #0002}
-.gm .kn{position:absolute;left:50%;bottom:16%;width:30%;aspect-ratio:1;margin-left:-15%;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #c43a2e}
-.gm .kn::after{content:"";position:absolute;left:44%;top:10%;width:12%;height:80%;background:#c43a2e;border-radius:3px}
-.gm .cap{position:absolute;left:50%;bottom:2%;width:34%;aspect-ratio:1;margin-left:-17%;opacity:0}
-.gm .cap b,.gm .cap span{position:absolute;left:0;right:0;height:50%;border:2px solid #0002}
-.gm .cap b{top:0;background:#7b6cff;border-radius:999px 999px 0 0;transform-origin:0 100%}
-.gm .cap span{bottom:0;background:#fff;border-radius:0 0 999px 999px}
-.gm .cap em{position:absolute;inset:0;display:grid;place-items:center;font:900 13px "Noto Sans KR";color:#d2463c;font-style:normal;opacity:0}
-.gacha.run .gm .kn{animation:knob .5s var(--d) ease-in-out}
-.gacha.run .gm .cap{animation:capdrop .5s calc(var(--d) + .4s) cubic-bezier(.3,1.5,.5,1) forwards}
-.gacha.run .gm .cap b{animation:capopen .4s calc(var(--d) + 1s) ease-out forwards}
-.gacha.run .gm .cap em{animation:fadein .3s calc(var(--d) + 1.1s) forwards}
-@keyframes knob{to{transform:rotate(360deg)}}
-@keyframes capdrop{0%{opacity:1;transform:translateY(-40px)}100%{opacity:1;transform:translateY(-12px) scale(1.5)}}
-@keyframes capopen{to{transform:rotate(-120deg) translate(-10%,-20%)}}
-@keyframes fadein{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.gacha.run *{animation-duration:.01s!important;animation-delay:0s!important}}
+.gacha{background:#05040a;color:#fff;padding:0}
+.gx{position:absolute;inset:0;overflow:hidden}
+.scn{position:absolute;inset:0;display:none;align-items:center;justify-content:center;overflow:hidden}
+.scn.on{display:flex}
+.gfl{position:absolute;inset:0;z-index:30;background:#fff;opacity:0;pointer-events:none}
+.gfl.go{animation:gflash .9s ease-out}
+@keyframes gflash{0%{opacity:1}100%{opacity:0}}
+.ghint{position:absolute;left:0;right:0;bottom:90px;z-index:31;text-align:center;font:400 12px "Anton",sans-serif;letter-spacing:.5em;color:#fff8;opacity:0;transition:opacity .6s}
+.gacha.idle .ghint{opacity:1;animation:hintb 1.6s ease-in-out infinite}
+@keyframes hintb{50%{opacity:.35}}
+/* 결과 카드 */
+.gres{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:scale(.6);filter:blur(10px)}
+.scn.rev .gres{animation:gresin .9s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes gresin{to{opacity:1;transform:none;filter:none}}
+.gres .rk{font:400 clamp(16px,2vw,24px) "Anton",sans-serif;letter-spacing:.6em;padding:6px 18px 6px 26px;border:1px solid currentColor;border-radius:4px;color:var(--rc);text-shadow:0 0 18px var(--rc)}
+.gres .st{margin:14px 0 4px;font-size:clamp(20px,2.6vw,34px);letter-spacing:.2em;color:#ffd84d;text-shadow:0 0 14px #ffb300}
+.gres .st i{display:inline-block;font-style:normal;opacity:0;transform:scale(3)}
+.scn.rev .gres .st i{animation:starin .35s cubic-bezier(.2,1.6,.4,1) forwards}
+.scn.rev .gres .st i:nth-child(1){animation-delay:.5s}.scn.rev .gres .st i:nth-child(2){animation-delay:.62s}.scn.rev .gres .st i:nth-child(3){animation-delay:.74s}.scn.rev .gres .st i:nth-child(4){animation-delay:.86s}.scn.rev .gres .st i:nth-child(5){animation-delay:.98s}
+@keyframes starin{to{opacity:1;transform:none}}
+.gres .gt{font:900 clamp(22px,2.8vw,36px) "Noto Sans KR",sans-serif;color:#fff;margin-top:8px}
+.gres .gv{font:400 clamp(70px,11vw,150px)/1 "Black Han Sans",sans-serif;margin:6px 0 4px;background:linear-gradient(100deg,#fff 0,var(--rc) 40%,#fff 50%,var(--rc) 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px var(--rc));animation:gvsh 2.4s linear infinite}
+@keyframes gvsh{from{background-position:100% 0}to{background-position:-150% 0}}
+.gres .gs{font-size:clamp(14px,1.5vw,18px);color:#ffffffb0}
+.rays{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;z-index:1;opacity:0;background:repeating-conic-gradient(from 0deg,var(--rc2,#ffffff22) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 55%);mask:radial-gradient(circle,#000 0,#0000 55%);animation:rspin 18s linear infinite}
+.scn.rev .rays{opacity:1;transition:opacity 1s}
+@keyframes rspin{to{rotate:360deg}}
+.pt{position:absolute;inset:0;z-index:5;pointer-events:none}
+.pt i{position:absolute;left:var(--x);top:110%;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);opacity:0}
+.scn.rev .pt i{animation:ptup var(--t) var(--dl) linear infinite}
+@keyframes ptup{0%{top:110%;opacity:0}10%{opacity:1}100%{top:-10%;opacity:0}}
+/* 1) 마법진 — 인형뽑기 */
+.s1{--rc:#c79bff;--rc2:#b07cff30;background:radial-gradient(circle at 50% 60%,#2a0f4a 0,#0b0418 60%,#000 100%)}
+.mc{position:absolute;left:50%;top:56%;width:min(86vmin,760px);aspect-ratio:1;translate:-50% -50%;transform:perspective(900px) rotateX(62deg) scale(.2);opacity:0;filter:drop-shadow(0 0 12px #b07cff) drop-shadow(0 0 40px #7b3cff)}
+.s1.on .mc{animation:mcin 1.4s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes mcin{to{transform:perspective(900px) rotateX(62deg) scale(1);opacity:1}}
+.mc svg{width:100%;height:100%;overflow:visible}
+.mc .g1{transform-origin:0 0;animation:rspin 14s linear infinite}
+.mc .g2{transform-origin:0 0;animation:rspin 9s linear infinite reverse}
+.mc .g3{transform-origin:0 0;animation:rspin 22s linear infinite}
+.mc circle,.mc polygon,.mc path.l{fill:none;stroke:#d9b8ff;stroke-width:.8}
+.mc text{fill:#e6d2ff;font-size:8px;letter-spacing:2px}
+.s1.chg .mc{animation:mcin 1.4s cubic-bezier(.2,.9,.3,1) forwards,mcpulse .25s .0s ease-in-out infinite alternate}
+@keyframes mcpulse{from{filter:drop-shadow(0 0 12px #b07cff) drop-shadow(0 0 40px #7b3cff)}to{filter:drop-shadow(0 0 22px #fff) drop-shadow(0 0 90px #b07cff) brightness(1.6)}}
+.pillar{position:absolute;left:50%;bottom:30%;width:0;height:0;translate:-50% 0;background:linear-gradient(to top,#fff,#e5d0ff 30%,#b07cff00);filter:blur(4px);border-radius:50% 50% 0 0;z-index:4}
+.s1.chg .pillar{animation:pillar 1s .9s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes pillar{0%{width:0;height:0}40%{width:3vmin;height:80vh}100%{width:40vmin;height:120vh;opacity:.9}}
+.s1.rev .pillar,.s1.rev .mc{opacity:.25!important}
+/* 2) 백룸 — 가챠 */
+.s2{--rc:#ffe066;--rc2:#fff3a330}
+.s2 .glt{position:absolute;inset:0;z-index:20;pointer-events:none}
+.s2.on .glt{animation:glt 1.1s steps(1) forwards}
+@keyframes glt{0%{background:#ff2bd6}8%{background:repeating-linear-gradient(0deg,#0ff 0 4px,#000 4px 9px)}16%{background:#1a00ff}24%{background:radial-gradient(#ff0,#f00)}32%{background:repeating-linear-gradient(90deg,#fff 0 30px,#000 30px 60px)}40%{background:#00ff6a}48%{background:#000}56%{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}64%{background:#fff}72%{background:#300}80%{background:transparent}90%{background:#fff2}100%{background:transparent}}
+.brm{position:absolute;inset:-6%;background:repeating-linear-gradient(90deg,#d8c56d 0 22px,#cdb85f 22px 44px),#d3bf65;animation:brz 14s linear forwards}
+.s2.on .brm{animation:brz 14s linear forwards}
+@keyframes brz{from{transform:scale(1)}to{transform:scale(1.18)}}
+.brm::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:repeating-linear-gradient(90deg,#efe9c9 0 120px,#e2dbb6 120px 124px),#e9e3c2;box-shadow:0 6px 20px #0003}
+.brm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(#8c7a3e,#6b5b2a);box-shadow:inset 0 10px 30px #0005}
+.brm .lp{position:absolute;top:6%;width:9%;height:6%;background:#fffef2;box-shadow:0 0 30px #fff8c0,0 0 80px #fff4a0;z-index:2;animation:flick 3s infinite}
+.brm .lp:nth-child(2){animation-delay:-1.3s}.brm .lp:nth-child(3){animation-delay:-.4s;animation-duration:2.2s}
+@keyframes flick{0%,18%,22%,60%,64%,100%{opacity:1}20%,62%{opacity:.3}}
+.brm .door{position:absolute;left:50%;bottom:30%;width:11%;height:34%;translate:-50% 0;background:linear-gradient(#1a1608,#000);box-shadow:inset 0 0 30px #000;z-index:2}
+.vhs{position:absolute;inset:0;z-index:6;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0000001f 2px 4px);mix-blend-mode:multiply}
+.vhs b{position:absolute;left:4%;top:5%;font:700 clamp(14px,1.8vw,22px) "Nanum Gothic Coding",monospace;color:#fff;text-shadow:2px 0 #f0f,-2px 0 #0ff;mix-blend-mode:normal}
+.vhs b::before{content:"● ";color:#f33;animation:hintb 1s steps(1) infinite}
+.vhs em{position:absolute;right:4%;bottom:12%;font:700 clamp(12px,1.5vw,18px) "Nanum Gothic Coding",monospace;font-style:normal;color:#fff;text-shadow:2px 0 #f0f,-2px 0 #0ff}
+.s2 .gres .gv{font-family:"Black Han Sans";animation:gvsh 2.4s linear infinite,gl2 2.6s steps(1) infinite}
+@keyframes gl2{0%,90%,100%{transform:none}92%{transform:translate(-6px,2px) skewX(10deg)}95%{transform:translate(5px,-2px)}}
+.s2 .gres{background:#0009;padding:22px 40px;border-radius:12px;backdrop-filter:blur(4px)}
+.cap2{position:absolute;left:50%;top:-20%;width:16vmin;height:16vmin;translate:-50% 0;border-radius:50%;background:linear-gradient(#ff5d8f 50%,#fff 50%);box-shadow:inset -6px -8px 0 #0002,0 20px 40px #0006;z-index:8}
+.s2.chg .cap2{animation:capfall 1.1s cubic-bezier(.5,0,.7,1) forwards}
+@keyframes capfall{0%{top:-20%}70%{top:44%;transform:none}80%{transform:scale(1.15,.85)}100%{top:42%;transform:scale(1.6);opacity:0}}
+/* 3) 쿠지 — 확정 연출 */
+.s3{--rc:#ffcf4a;--rc2:#ffffff26;background:#000}
+.s3 .rb{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;opacity:0;background:conic-gradient(from 0deg,#ff004c,#ff9a00,#ffe600,#2bff00,#00e5ff,#2a5bff,#c000ff,#ff004c);-webkit-mask:repeating-conic-gradient(#000 0 4deg,#0000 4deg 12deg),radial-gradient(circle,#000 0,#0000 60%);-webkit-mask-composite:source-in;mask:repeating-conic-gradient(#000 0 4deg,#0000 4deg 12deg);animation:rspin 6s linear infinite}
+.s3.chg .rb{opacity:.7;transition:opacity .4s .9s}
+.s3.rev .rb{opacity:.38}
+.s3::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 50%,#0000 20%,#000c 75%)}
+.s3 .gres{background:#000b;padding:22px 44px;border-radius:14px;box-shadow:0 0 60px #ffcf4a55}
+.tk{position:absolute;left:50%;top:-40%;width:min(30vmin,260px);aspect-ratio:3/4;translate:-50% -50%;z-index:8;display:flex}
+.tk i{flex:1;background:linear-gradient(135deg,#fff3c4,#e2a72e 45%,#fff0b0 55%,#b97a12);box-shadow:0 0 30px #ffcf4a99;display:flex;align-items:center;justify-content:center;font:900 clamp(20px,3vmin,30px)/1.1 "Noto Serif KR",serif;color:#5a3600;writing-mode:vertical-rl}
+.tk i:first-child{border-radius:10px 0 0 10px;border-right:2px dashed #7a4d00}.tk i:last-child{border-radius:0 10px 10px 0}
+.s3.on .tk{animation:tkin 1s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes tkin{to{top:50%}}
+.s3.chg .tk{animation:tkin 1s cubic-bezier(.2,1.2,.4,1) forwards,tkshk .08s 1s linear 10}
+@keyframes tkshk{0%,100%{transform:none}25%{transform:translate(-4px,2px) rotate(-2deg)}75%{transform:translate(4px,-2px) rotate(2deg)}}
+.s3.rev .tk i:first-child{animation:tkl .8s cubic-bezier(.3,0,.2,1) forwards}.s3.rev .tk i:last-child{animation:tkr .8s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes tkl{to{transform:translate(-60vw,30vh) rotate(-80deg);opacity:0}}@keyframes tkr{to{transform:translate(60vw,30vh) rotate(80deg);opacity:0}}
+.cf{position:absolute;inset:0;z-index:9;pointer-events:none}
+.cf i{position:absolute;left:var(--x);top:-5%;width:10px;height:16px;background:var(--c);opacity:0}
+.s3.rev .cf i{animation:cff var(--t) var(--dl) linear forwards}
+@keyframes cff{0%{opacity:1;top:-5%;transform:rotate(0)}100%{opacity:1;top:110%;transform:rotate(var(--r)) translateX(var(--dx))}}
+/* 4) 포켓몬 카드 — 홀로 */
+.s4{--rc:#7ff7ff;--rc2:#9ffcff26;background:radial-gradient(60% 50% at 30% 30%,#2b1460,#0000),radial-gradient(60% 50% at 70% 70%,#003b5c,#0000),#03040c}
+.s4::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg,#ff00c855,#00f0ff55,#a0ff0055,#ff00c855);filter:blur(60px);animation:rspin 10s linear infinite;opacity:.6}
+.s4 .stage4{position:relative;z-index:8;perspective:1200px;display:flex;flex-direction:column;align-items:center}
+.pack{position:absolute;left:50%;top:50%;width:min(28vmin,240px);aspect-ratio:2/3.2;translate:-50% -50%;z-index:9;border-radius:10px;background:linear-gradient(135deg,#c0c8d8,#fff 30%,#7d8aa8 50%,#fff 70%,#aab4c8);display:flex;align-items:center;justify-content:center;font:900 clamp(16px,2.4vmin,24px)/1.1 "Anton",sans-serif;color:#1d2a55;text-align:center;box-shadow:0 30px 60px #000a}
+.s4.chg .pack{animation:packshk .07s linear 14,packgo .6s 1s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes packshk{0%,100%{transform:none}50%{transform:translateX(5px) rotate(2deg)}}
+@keyframes packgo{to{transform:translateY(80vh) rotate(25deg);opacity:0}}
+.hcard{width:min(30vmin,250px);aspect-ratio:63/88;border-radius:14px;position:relative;transform-style:preserve-3d;transform:translateY(40vh) rotateY(0) scale(.4);opacity:0}
+.s4.rev .hcard{animation:hspin 1.8s cubic-bezier(.15,.8,.25,1) forwards}
+@keyframes hspin{0%{transform:translateY(40vh) rotateY(0) scale(.4);opacity:1}100%{transform:none;opacity:1}}
+.hcard .fc{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;overflow:hidden;background:linear-gradient(160deg,#ffe7a3,#ffb3d9 30%,#a8e9ff 60%,#d5b3ff);border:6px solid #ffd84d;box-shadow:0 0 50px #7ff7ff99}
+.hcard .fc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 30%,#fff9 45%,#0000 55%),repeating-linear-gradient(60deg,#ff00aa33 0 8px,#00ffee33 8px 16px,#ffee0033 16px 24px);background-size:300% 100%,100% 100%;mix-blend-mode:color-dodge;animation:holo 2.2s linear infinite}
+@keyframes holo{from{background-position:150% 0,0 0}to{background-position:-150% 0,0 0}}
+.hcard .fc b{position:absolute;left:8%;top:5%;font:900 clamp(12px,1.6vmin,16px) "Noto Sans KR";color:#3a1a5a}
+.hcard .fc em{position:absolute;right:8%;top:5%;font:900 clamp(11px,1.5vmin,15px) "Anton";font-style:normal;color:#c0003a}
+.hcard .fc .art{position:absolute;left:8%;right:8%;top:16%;height:46%;border-radius:6px;background:radial-gradient(circle at 50% 60%,#fff 0,#ffe066 25%,#ff7ab8 55%,#5b2bd6 100%);box-shadow:inset 0 0 0 2px #fff8;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,7vmin,70px)}
+.hcard .fc .sar{position:absolute;left:8%;bottom:8%;font:900 clamp(12px,1.8vmin,18px) "Anton";letter-spacing:.1em;color:#3a1a5a}
+.hcard .bk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;transform:rotateY(180deg);background:radial-gradient(circle,#fff 0 12%,#222 13% 16%,#e3350d 17% 50%,#fff 50%);border:6px solid #1d3b8f}
+.s4 .gres{margin-top:18px}
+.s4 .gres .gv{font-size:clamp(50px,7vw,96px)}
+
 /* ── 스틸 볼 런 (죠죠 7부): 황금 회전 ── */
 .sbr{background:#0d0b12;color:#f2e6c4;padding:0}
 .sbro{position:absolute;inset:0;z-index:8;background:#000;display:none;text-align:center;overflow:hidden;clip-path:circle(150% at 50% 50%)}
@@ -524,7 +569,6 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
 @keyframes flash{0%{opacity:.85}100%{opacity:0}}
 #skip{position:absolute;right:20px;bottom:20px;z-index:5;font:13px "Noto Sans KR";color:#ffffff99;background:none;border:1px solid #ffffff33;border-radius:999px;padding:0 16px;height:36px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){main{scroll-behavior:auto}#mu.glitch,#mu.on,.end h2,#hint{animation:none}}
-@media(max-width:720px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile .gbx{height:clamp(110px,18vh,160px)}.tile{padding:10px}.br{grid-template-columns:minmax(0,1fr);gap:16px}.hands{height:110px}.tt{justify-content:center;text-align:center}.duo{grid-template-columns:minmax(0,1fr);gap:20px}.info h2{font-size:clamp(36px,9vw,56px);margin:4px 0 6px}.stats{margin-top:10px}.glass{height:clamp(220px,34vh,320px)}.ticket{width:min(220px,56vw)}.pst{width:min(200px,48vw)}.mv{width:52%}}
 @media(max-width:600px){.cover{justify-content:center}.gb{aspect-ratio:3/4}.pe{top:28%}#foe{top:9%;width:26%}#me{top:40%;width:34%}.pm{top:58%}#bme{top:52%}.dlg{height:22%}}
 </style>
 </head>
@@ -553,7 +597,6 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
       <tr><td>업무 개발</td><td>사내 시스템 신규 27건</td><td>2. 업무 실적 참조</td></tr>
       <tr><td>특이사항</td><td>없음</td><td>-</td></tr>
     </table>
-    <p class="wft">※ 출근 일수는 대략치.</p>
   </div>
 </section>
 
@@ -563,7 +606,6 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
     <div class="wkpi"><div><small>신규 업무 프로젝트</small><b data-n="27" data-suf="건">27건</b></div><div><small>GitHub 기여 (2026)</small><b data-n="1257" data-suf="회">1,257회</b></div><div><small>최다 월</small><b>11월 (7건)</b></div></div>
     <div class="wch"><div class="wb"><i style="height:29%"></i><b>2</b><span>1월</span></div><div class="wb"><i style="height:14%"></i><b>1</b><span>2월</span></div><div class="wb"><i style="height:0%"></i><b>0</b><span>3월</span></div><div class="wb"><i style="height:57%"></i><b>4</b><span>4월</span></div><div class="wb"><i style="height:29%"></i><b>2</b><span>5월</span></div><div class="wb"><i style="height:14%"></i><b>1</b><span>6월</span></div><div class="wb"><i style="height:57%"></i><b>4</b><span>7월</span></div><div class="wb"><i style="height:14%"></i><b>1</b><span>8월</span></div><div class="wb"><i style="height:43%"></i><b>3</b><span>9월</span></div><div class="wb"><i style="height:29%"></i><b>2</b><span>10월</span></div><div class="wb"><i style="height:100%"></i><b>7</b><span>11월</span></div><div class="wb"><i style="height:0%"></i><b>0</b><span>12월</span></div></div>
     <table class="wtb wcat"><tr><th>분야</th><th>건수</th><th>주요 내용</th><th>저장소</th></tr><tr><td>사내 메신저</td><td>5</td><td>사내 메신저 개발 · v2 개편 · 음성인식(STT)</td><td>soosantalk · susantog-V20 · soosan-talk-ver2 · soosan-talk-ver2.0 · soosantalk-stt</td></tr><tr><td>ERP · 데이터</td><td>8</td><td>ERP 대시보드 · AI 조회 · 근태 현황 · 장기재고 · 조직 데이터</td><td>ERP-Dashboard · ERPAI · unierpS · Data-Dashboard · SOOSAN-DB · soosan-org-data · SOOSAN_Check_DB · SOOSAN-longterminventory</td></tr><tr><td>AI · 자동화</td><td>3</td><td>사내 규정 RAG 챗봇 · OCR · 코드 변환</td><td>chatbot · OCR_EU · Code-Transformer</td></tr><tr><td>품질 · A/S</td><td>3</td><td>품질문서 전자결재 · A/S 관리</td><td>soosan-qateam · QA_AS · soosan_A-S</td></tr><tr><td>영업</td><td>2</td><td>영업관리 표준 프로그램(CRM) · 대리점 웹</td><td>soosan-CRM · DealerWeb</td></tr><tr><td>기타</td><td>6</td><td>QR · DX 허브 외</td><td>SSQR · SSC · DX-Hub · DT-SS-YJ · soosan-tra · soosan-IPSYT</td></tr></table>
-    <p class="wft">※ 기준: GitHub 저장소 생성일 2026.01–12, 회사 업무 관련 저장소만 집계 · 개인 프로젝트 제외.</p>
   </div>
 </section>
 
@@ -572,7 +614,6 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
     <p class="year" aria-label="2026">2<span class="bh"></span>26</p>
     <h1>올해 나 뭐 했냐</h1>
     <p>1년 동안 열심히 산 척한 나에 대한 공식 결산. 반박 시 니 말이 맞음.</p>
-    <p class="key">→ / 스페이스: 다음 · ←: 이전 · R: 영역전개 · N: 나레이션 끄기/켜기 · 1~6: 밈</p>
   </div>
 </section>
 
@@ -586,7 +627,6 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
     <hr class="dash">
     <div class="tot"><span>합계</span><span>인생 1년 (환불·반품 불가)</span></div>
     <div class="bar"></div>
-    <p class="c">글씨를 누르면 고칠 수 있어요 · 숫자는 대충 지어냄</p>
   </div>
 </section>
 
@@ -613,14 +653,23 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
 </section>
 
 <section class="s gacha">
-  <div class="gwrap">
-    <div class="ghd"><h2>올해의 뽑기 몰아보기<img class="icat" id="gcat" src="img/cat/oiia.gif" alt=""></h2><p>도박 아님. 취미임. (아님)</p></div>
-    <div class="tiles">
-      <div class="tile t1" style="--d:0s"><div class="gbx" ><div class="cw"><svg viewBox="0 0 40 32"><rect x="12" y="0" width="16" height="9" rx="2" fill="#8a96a3"/><path d="M15 8 4 20 8 30M25 8 36 20 32 30" stroke="#8a96a3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><svg class="pp" viewBox="0 0 74 66"><path d="M14 22 16 4 30 16ZM60 22 58 4 44 16Z" fill="#ffe3b3" stroke="#5a3a4a" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="37" cy="38" rx="30" ry="26" fill="#ffe3b3" stroke="#5a3a4a" stroke-width="2.5"/><circle cx="27" cy="36" r="3" fill="#3a2430"/><circle cx="47" cy="36" r="3" fill="#3a2430"/><path d="M33 44q4 3 8 0" stroke="#3a2430" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><h3>인형뽑기</h3><p>N백만원 꼬라박음</p><span class="res">본전 못 뽑음</span></div>
-      <div class="tile t2" style="--d:.9s"><div class="gbx"><div class="kt"><div class="in3">A賞</div><div class="cv">一番くじ</div><div class="tb"></div></div></div><h3>이치방쿠지</h3><p>통털이 4회 (미친놈)</p><span class="res">A상 당첨</span></div>
-      <div class="tile t3" style="--d:1.8s"><div class="gbx"><div class="cd"><div class="c3"><div class="f bk"></div><div class="f fr"><div>퇴근몬 ex<br>★★ SAR</div></div></div><div class="pk">MONSTER<br>CARDS</div></div></div><h3>포켓몬 카드</h3><p>SAR 10장 이상 보유 중</p><span class="res">SAR 10+</span></div>
-      <div class="tile t4" style="--d:2.7s"><div class="gbx"><div class="gm"><div class="dome"><i style="left:8%;top:52%;background:linear-gradient(#ff8fb1 50%,#fff 50%)"></i><i style="left:34%;top:60%;background:linear-gradient(#7b6cff 50%,#fff 50%)"></i><i style="left:60%;top:50%;background:linear-gradient(#3fd9a3 50%,#fff 50%)"></i><i style="left:20%;top:28%;background:linear-gradient(#ffc94d 50%,#fff 50%)"></i><i style="left:48%;top:30%;background:linear-gradient(#ff8fb1 50%,#fff 50%)"></i><i style="left:70%;top:24%;background:linear-gradient(#4cc3ff 50%,#fff 50%)"></i></div><div class="bd"></div><div class="kn"></div><div class="cap"><span></span><b></b><em>★</em></div></div></div><h3>가챠</h3><p>수백 회 돌림 (아직 진행 중)</p><span class="res">수백 회</span></div>
-    </div>
+  <div class="gx">
+    <div class="scn s1"><div class="rays"></div><div class="pt"><i style="--x:13.4%;--s:6.4px;--c:#d9b8ff;--t:3.14s;--dl:-2.48s"></i><i style="--x:44.9%;--s:5.6px;--c:#d9b8ff;--t:2.73s;--dl:-0.14s"></i><i style="--x:83.6%;--s:4.7px;--c:#d9b8ff;--t:4.24s;--dl:-1.33s"></i><i style="--x:80.2%;--s:5.4px;--c:#d9b8ff;--t:4.75s;--dl:-0.15s"></i><i style="--x:2.5%;--s:5.2px;--c:#fff;--t:4.22s;--dl:-4.85s"></i><i style="--x:72.6%;--s:5.1px;--c:#fff;--t:4.85s;--dl:-2.76s"></i><i style="--x:34.6%;--s:5.7px;--c:#fff;--t:4.88s;--dl:-4.63s"></i><i style="--x:41.6%;--s:6.7px;--c:#b07cff;--t:2.75s;--dl:-3.15s"></i><i style="--x:72.4%;--s:4.2px;--c:#b07cff;--t:3.33s;--dl:-3.61s"></i><i style="--x:71.1%;--s:6.7px;--c:#fff;--t:3.77s;--dl:-4.55s"></i><i style="--x:19.0%;--s:4.1px;--c:#fff;--t:4.62s;--dl:-2.53s"></i><i style="--x:58.9%;--s:3.1px;--c:#d9b8ff;--t:4.36s;--dl:-2.02s"></i><i style="--x:66.5%;--s:4.5px;--c:#b07cff;--t:4.44s;--dl:-3.69s"></i><i style="--x:8.6%;--s:5.7px;--c:#d9b8ff;--t:4.45s;--dl:-2.60s"></i><i style="--x:39.3%;--s:5.0px;--c:#d9b8ff;--t:3.67s;--dl:-1.54s"></i><i style="--x:84.8%;--s:5.5px;--c:#b07cff;--t:3.48s;--dl:-0.85s"></i><i style="--x:50.2%;--s:6.9px;--c:#d9b8ff;--t:3.85s;--dl:-4.30s"></i><i style="--x:23.2%;--s:5.1px;--c:#b07cff;--t:3.38s;--dl:-4.55s"></i><i style="--x:65.9%;--s:5.4px;--c:#b07cff;--t:2.51s;--dl:-3.92s"></i><i style="--x:82.0%;--s:6.5px;--c:#b07cff;--t:3.78s;--dl:-0.65s"></i><i style="--x:77.7%;--s:3.8px;--c:#d9b8ff;--t:3.70s;--dl:-1.82s"></i><i style="--x:55.4%;--s:6.8px;--c:#fff;--t:3.71s;--dl:-1.78s"></i><i style="--x:34.6%;--s:5.2px;--c:#b07cff;--t:4.47s;--dl:-1.66s"></i><i style="--x:60.0%;--s:6.2px;--c:#b07cff;--t:2.94s;--dl:-2.92s"></i><i style="--x:86.1%;--s:6.2px;--c:#fff;--t:2.58s;--dl:-4.72s"></i><i style="--x:7.0%;--s:6.5px;--c:#fff;--t:2.54s;--dl:-3.78s"></i><i style="--x:25.0%;--s:3.4px;--c:#b07cff;--t:2.96s;--dl:-1.45s"></i><i style="--x:16.7%;--s:4.0px;--c:#d9b8ff;--t:4.14s;--dl:-3.24s"></i></div>
+      <div class="mc"><svg viewBox="-100 -100 200 200"><defs><path id="rr" d="M0,-86 A86,86 0 1,1 -0.1,-86"/></defs>
+        <g class="g1"><circle r="96"/><circle r="92"/><text><textPath href="#rr">ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ</textPath></text></g>
+        <g class="g2"><circle r="78"/><polygon points="0,-78 67.5,39 -67.5,39"/><polygon points="0,78 67.5,-39 -67.5,-39"/></g>
+        <g class="g3"><circle r="48"/><circle r="40"/><polygon points="0,-48 41.6,24 -41.6,24"/><path class="l" d="M-40,0H40M0,-40V40"/><circle r="12"/></g></svg></div>
+      <div class="pillar"></div>
+      <div class="gres"><div class="rk">LEGEND</div><div class="st"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div><div class="gt">인형뽑기</div><div class="gv">N백만 원</div><div class="gs">집게한테 바친 금액 · 인형은 방에 쌓임</div></div></div>
+    <div class="scn s2"><div class="brm"><i class="lp" style="left:12%"></i><i class="lp" style="left:45%"></i><i class="lp" style="left:78%"></i><i class="door"></i></div>
+      <div class="vhs"><b>REC</b><em>LEVEL 0 · 2026.12.31 03:12</em></div><div class="cap2"></div><div class="rays"></div><div class="pt"><i style="--x:95.6%;--s:6.8px;--c:#fff8c0;--t:2.73s;--dl:-1.81s"></i><i style="--x:16.9%;--s:6.2px;--c:#ffe066;--t:3.13s;--dl:-1.06s"></i><i style="--x:3.6%;--s:5.7px;--c:#ffe066;--t:4.10s;--dl:-4.02s"></i><i style="--x:86.0%;--s:5.0px;--c:#ffe066;--t:3.86s;--dl:-2.22s"></i><i style="--x:26.8%;--s:3.1px;--c:#fff8c0;--t:3.41s;--dl:-4.66s"></i><i style="--x:90.8%;--s:4.7px;--c:#fff;--t:2.91s;--dl:-0.89s"></i><i style="--x:23.1%;--s:3.7px;--c:#fff8c0;--t:2.84s;--dl:-2.55s"></i><i style="--x:99.9%;--s:5.7px;--c:#fff8c0;--t:4.99s;--dl:-2.23s"></i><i style="--x:41.5%;--s:5.1px;--c:#ffe066;--t:4.47s;--dl:-1.77s"></i><i style="--x:98.1%;--s:6.8px;--c:#fff8c0;--t:4.89s;--dl:-2.00s"></i><i style="--x:73.9%;--s:5.6px;--c:#fff8c0;--t:3.73s;--dl:-4.62s"></i><i style="--x:50.1%;--s:6.3px;--c:#ffe066;--t:4.15s;--dl:-2.27s"></i><i style="--x:90.3%;--s:4.4px;--c:#fff;--t:4.80s;--dl:-3.62s"></i><i style="--x:48.7%;--s:3.9px;--c:#ffe066;--t:4.54s;--dl:-4.18s"></i><i style="--x:87.7%;--s:5.5px;--c:#ffe066;--t:3.27s;--dl:-4.79s"></i><i style="--x:70.6%;--s:5.0px;--c:#fff;--t:3.77s;--dl:-3.08s"></i><i style="--x:40.7%;--s:5.9px;--c:#ffe066;--t:3.78s;--dl:-4.67s"></i><i style="--x:62.3%;--s:3.3px;--c:#ffe066;--t:4.31s;--dl:-4.54s"></i><i style="--x:19.1%;--s:6.0px;--c:#fff8c0;--t:3.94s;--dl:-0.24s"></i><i style="--x:59.2%;--s:5.7px;--c:#fff8c0;--t:4.39s;--dl:-0.68s"></i><i style="--x:26.6%;--s:6.3px;--c:#fff8c0;--t:3.56s;--dl:-3.58s"></i><i style="--x:3.2%;--s:4.4px;--c:#fff8c0;--t:3.12s;--dl:-0.12s"></i><i style="--x:11.5%;--s:3.3px;--c:#fff8c0;--t:4.32s;--dl:-0.11s"></i><i style="--x:25.6%;--s:6.3px;--c:#fff8c0;--t:4.34s;--dl:-2.62s"></i><i style="--x:0.2%;--s:5.4px;--c:#fff8c0;--t:2.88s;--dl:-0.18s"></i><i style="--x:34.4%;--s:5.5px;--c:#fff;--t:4.37s;--dl:-1.43s"></i><i style="--x:48.9%;--s:4.2px;--c:#fff;--t:4.41s;--dl:-3.70s"></i><i style="--x:90.2%;--s:6.0px;--c:#fff;--t:4.26s;--dl:-2.36s"></i></div>
+      <div class="gres"><div class="rk">UR</div><div class="st"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div><div class="gt">가챠</div><div class="gv">수백 회</div><div class="gs">천장 찍고 또 돌림 · 출구 없음</div></div><div class="glt"></div></div>
+    <div class="scn s3"><div class="rb"></div><div class="rays"></div><div class="tk"><i>一番</i><i>くじ</i></div><div class="cf"><i style="--x:23.8%;--c:#fff;--t:2.26s;--dl:1.10s;--r:845deg;--dx:80px"></i><i style="--x:58.1%;--c:#fff;--t:2.03s;--dl:1.00s;--r:625deg;--dx:61px"></i><i style="--x:23.4%;--c:#c77dff;--t:2.94s;--dl:1.00s;--r:847deg;--dx:21px"></i><i style="--x:63.9%;--c:#ff4d8d;--t:2.46s;--dl:0.18s;--r:895deg;--dx:19px"></i><i style="--x:74.1%;--c:#c77dff;--t:3.55s;--dl:0.19s;--r:965deg;--dx:-70px"></i><i style="--x:30.1%;--c:#ffcf4a;--t:3.65s;--dl:0.32s;--r:969deg;--dx:19px"></i><i style="--x:71.4%;--c:#7dff6a;--t:2.79s;--dl:0.96s;--r:815deg;--dx:-46px"></i><i style="--x:87.9%;--c:#ffcf4a;--t:2.07s;--dl:0.59s;--r:624deg;--dx:31px"></i><i style="--x:77.9%;--c:#4dd2ff;--t:2.84s;--dl:1.00s;--r:947deg;--dx:9px"></i><i style="--x:53.4%;--c:#7dff6a;--t:3.17s;--dl:1.09s;--r:1058deg;--dx:-73px"></i><i style="--x:85.6%;--c:#fff;--t:3.34s;--dl:0.20s;--r:694deg;--dx:58px"></i><i style="--x:90.5%;--c:#fff;--t:2.21s;--dl:0.79s;--r:1008deg;--dx:66px"></i><i style="--x:26.7%;--c:#ffcf4a;--t:2.13s;--dl:1.02s;--r:855deg;--dx:-58px"></i><i style="--x:34.4%;--c:#ffcf4a;--t:2.82s;--dl:0.18s;--r:660deg;--dx:29px"></i><i style="--x:76.9%;--c:#ffcf4a;--t:2.09s;--dl:0.74s;--r:406deg;--dx:16px"></i><i style="--x:71.8%;--c:#4dd2ff;--t:3.10s;--dl:1.11s;--r:645deg;--dx:49px"></i><i style="--x:23.6%;--c:#ffcf4a;--t:2.62s;--dl:0.09s;--r:974deg;--dx:57px"></i><i style="--x:3.1%;--c:#ff4d8d;--t:3.94s;--dl:0.35s;--r:629deg;--dx:-41px"></i><i style="--x:69.0%;--c:#4dd2ff;--t:2.63s;--dl:1.15s;--r:746deg;--dx:16px"></i><i style="--x:46.0%;--c:#fff;--t:2.77s;--dl:1.04s;--r:1057deg;--dx:63px"></i><i style="--x:10.3%;--c:#fff;--t:2.54s;--dl:0.76s;--r:603deg;--dx:-3px"></i><i style="--x:43.7%;--c:#4dd2ff;--t:3.04s;--dl:0.66s;--r:371deg;--dx:26px"></i><i style="--x:98.7%;--c:#4dd2ff;--t:2.04s;--dl:0.74s;--r:1007deg;--dx:-46px"></i><i style="--x:6.0%;--c:#c77dff;--t:2.66s;--dl:0.42s;--r:721deg;--dx:75px"></i><i style="--x:70.7%;--c:#c77dff;--t:2.98s;--dl:0.71s;--r:1052deg;--dx:-75px"></i><i style="--x:96.3%;--c:#4dd2ff;--t:3.26s;--dl:0.36s;--r:975deg;--dx:1px"></i><i style="--x:17.7%;--c:#ff4d8d;--t:2.63s;--dl:0.44s;--r:969deg;--dx:-13px"></i><i style="--x:30.0%;--c:#7dff6a;--t:2.21s;--dl:0.98s;--r:942deg;--dx:-47px"></i><i style="--x:31.0%;--c:#ff4d8d;--t:3.31s;--dl:0.32s;--r:695deg;--dx:-33px"></i><i style="--x:67.8%;--c:#c77dff;--t:3.40s;--dl:0.12s;--r:689deg;--dx:5px"></i><i style="--x:67.5%;--c:#ff4d8d;--t:2.88s;--dl:1.03s;--r:533deg;--dx:-60px"></i><i style="--x:33.7%;--c:#c77dff;--t:2.44s;--dl:0.68s;--r:637deg;--dx:-23px"></i><i style="--x:78.7%;--c:#ffcf4a;--t:3.06s;--dl:0.23s;--r:948deg;--dx:-34px"></i><i style="--x:86.4%;--c:#4dd2ff;--t:3.61s;--dl:0.77s;--r:994deg;--dx:8px"></i><i style="--x:58.9%;--c:#7dff6a;--t:2.58s;--dl:0.95s;--r:637deg;--dx:38px"></i><i style="--x:34.6%;--c:#7dff6a;--t:2.58s;--dl:0.68s;--r:396deg;--dx:25px"></i><i style="--x:15.6%;--c:#ffcf4a;--t:2.95s;--dl:1.00s;--r:997deg;--dx:50px"></i><i style="--x:43.4%;--c:#c77dff;--t:2.44s;--dl:0.89s;--r:1038deg;--dx:52px"></i><i style="--x:96.3%;--c:#fff;--t:2.68s;--dl:0.27s;--r:429deg;--dx:70px"></i><i style="--x:97.1%;--c:#ffcf4a;--t:3.62s;--dl:0.05s;--r:1070deg;--dx:51px"></i><i style="--x:92.4%;--c:#7dff6a;--t:3.15s;--dl:0.02s;--r:483deg;--dx:-37px"></i><i style="--x:50.3%;--c:#ff4d8d;--t:3.33s;--dl:0.63s;--r:783deg;--dx:-67px"></i><i style="--x:93.9%;--c:#fff;--t:2.23s;--dl:0.15s;--r:913deg;--dx:42px"></i><i style="--x:81.2%;--c:#ffcf4a;--t:2.70s;--dl:0.24s;--r:907deg;--dx:-50px"></i><i style="--x:17.1%;--c:#4dd2ff;--t:3.84s;--dl:0.97s;--r:367deg;--dx:44px"></i><i style="--x:62.9%;--c:#7dff6a;--t:2.10s;--dl:0.33s;--r:635deg;--dx:78px"></i><i style="--x:52.7%;--c:#7dff6a;--t:2.10s;--dl:0.39s;--r:361deg;--dx:-66px"></i><i style="--x:77.5%;--c:#ffcf4a;--t:2.25s;--dl:0.08s;--r:393deg;--dx:-58px"></i><i style="--x:51.5%;--c:#7dff6a;--t:2.63s;--dl:0.38s;--r:719deg;--dx:18px"></i><i style="--x:64.7%;--c:#fff;--t:2.61s;--dl:0.32s;--r:696deg;--dx:29px"></i><i style="--x:12.4%;--c:#fff;--t:2.01s;--dl:0.87s;--r:441deg;--dx:65px"></i><i style="--x:17.9%;--c:#4dd2ff;--t:2.92s;--dl:0.78s;--r:914deg;--dx:17px"></i><i style="--x:63.7%;--c:#ffcf4a;--t:3.25s;--dl:0.52s;--r:741deg;--dx:80px"></i><i style="--x:49.6%;--c:#c77dff;--t:2.63s;--dl:1.14s;--r:788deg;--dx:37px"></i><i style="--x:1.8%;--c:#ff4d8d;--t:3.07s;--dl:0.83s;--r:433deg;--dx:28px"></i><i style="--x:22.4%;--c:#ff4d8d;--t:3.76s;--dl:1.12s;--r:743deg;--dx:63px"></i><i style="--x:79.1%;--c:#4dd2ff;--t:2.24s;--dl:0.83s;--r:1038deg;--dx:55px"></i><i style="--x:79.2%;--c:#c77dff;--t:2.22s;--dl:0.38s;--r:904deg;--dx:-54px"></i><i style="--x:81.2%;--c:#c77dff;--t:2.01s;--dl:0.17s;--r:758deg;--dx:-69px"></i><i style="--x:52.7%;--c:#fff;--t:2.20s;--dl:1.06s;--r:543deg;--dx:-74px"></i><i style="--x:34.1%;--c:#ffcf4a;--t:2.05s;--dl:0.14s;--r:853deg;--dx:-8px"></i><i style="--x:57.9%;--c:#ffcf4a;--t:2.07s;--dl:0.92s;--r:883deg;--dx:55px"></i><i style="--x:71.5%;--c:#ffcf4a;--t:3.11s;--dl:0.12s;--r:926deg;--dx:-65px"></i><i style="--x:55.0%;--c:#fff;--t:2.36s;--dl:0.09s;--r:544deg;--dx:-17px"></i><i style="--x:45.4%;--c:#c77dff;--t:3.51s;--dl:0.47s;--r:736deg;--dx:73px"></i><i style="--x:39.7%;--c:#4dd2ff;--t:3.11s;--dl:1.16s;--r:744deg;--dx:48px"></i><i style="--x:23.5%;--c:#7dff6a;--t:3.69s;--dl:1.16s;--r:785deg;--dx:65px"></i><i style="--x:75.6%;--c:#c77dff;--t:3.85s;--dl:0.82s;--r:519deg;--dx:22px"></i><i style="--x:89.7%;--c:#ff4d8d;--t:2.33s;--dl:0.60s;--r:855deg;--dx:52px"></i><i style="--x:95.1%;--c:#fff;--t:3.44s;--dl:0.22s;--r:633deg;--dx:-30px"></i></div>
+      <div class="gres"><div class="rk">A賞 確定</div><div class="st"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div><div class="gt">이치방쿠지</div><div class="gv">통털이 ×4</div><div class="gs">남은 거 다 삼 · 결과는 A상 당첨</div></div></div>
+    <div class="scn s4"><div class="rays"></div><div class="pt"><i style="--x:23.6%;--s:3.4px;--c:#ff9bf3;--t:3.70s;--dl:-0.45s"></i><i style="--x:2.0%;--s:5.2px;--c:#ff9bf3;--t:4.50s;--dl:-3.83s"></i><i style="--x:22.2%;--s:5.1px;--c:#ff9bf3;--t:4.45s;--dl:-4.13s"></i><i style="--x:26.2%;--s:6.8px;--c:#7ff7ff;--t:4.57s;--dl:-4.03s"></i><i style="--x:80.0%;--s:3.8px;--c:#ff9bf3;--t:3.22s;--dl:-4.34s"></i><i style="--x:96.1%;--s:6.4px;--c:#ff9bf3;--t:2.72s;--dl:-3.03s"></i><i style="--x:67.2%;--s:5.0px;--c:#7ff7ff;--t:3.12s;--dl:-1.40s"></i><i style="--x:94.5%;--s:6.3px;--c:#fff;--t:4.60s;--dl:-0.04s"></i><i style="--x:29.2%;--s:5.8px;--c:#ff9bf3;--t:4.62s;--dl:-2.54s"></i><i style="--x:41.4%;--s:5.4px;--c:#ff9bf3;--t:3.63s;--dl:-1.17s"></i><i style="--x:26.0%;--s:6.2px;--c:#7ff7ff;--t:2.62s;--dl:-3.13s"></i><i style="--x:28.0%;--s:5.1px;--c:#ff9bf3;--t:4.25s;--dl:-0.73s"></i><i style="--x:67.4%;--s:3.3px;--c:#7ff7ff;--t:4.09s;--dl:-2.21s"></i><i style="--x:18.4%;--s:4.7px;--c:#fff;--t:3.30s;--dl:-2.79s"></i><i style="--x:90.4%;--s:3.4px;--c:#7ff7ff;--t:4.27s;--dl:-1.39s"></i><i style="--x:58.2%;--s:6.4px;--c:#7ff7ff;--t:3.33s;--dl:-0.89s"></i><i style="--x:45.9%;--s:3.2px;--c:#fff;--t:2.71s;--dl:-4.82s"></i><i style="--x:28.6%;--s:5.7px;--c:#ff9bf3;--t:2.55s;--dl:-1.44s"></i><i style="--x:96.6%;--s:6.1px;--c:#ff9bf3;--t:4.65s;--dl:-4.35s"></i><i style="--x:68.0%;--s:3.3px;--c:#fff;--t:2.98s;--dl:-2.22s"></i><i style="--x:13.6%;--s:4.5px;--c:#7ff7ff;--t:3.33s;--dl:-0.05s"></i><i style="--x:4.5%;--s:3.7px;--c:#ff9bf3;--t:4.99s;--dl:-2.86s"></i><i style="--x:43.9%;--s:3.8px;--c:#7ff7ff;--t:2.78s;--dl:-0.31s"></i><i style="--x:73.7%;--s:5.4px;--c:#7ff7ff;--t:4.02s;--dl:-2.73s"></i><i style="--x:58.3%;--s:4.3px;--c:#7ff7ff;--t:2.81s;--dl:-2.65s"></i><i style="--x:77.4%;--s:4.6px;--c:#7ff7ff;--t:3.69s;--dl:-1.21s"></i><i style="--x:41.1%;--s:3.1px;--c:#ff9bf3;--t:3.61s;--dl:-3.24s"></i><i style="--x:42.8%;--s:3.9px;--c:#7ff7ff;--t:2.58s;--dl:-1.27s"></i></div><div class="pack">POCKET<br>MONSTER<br>CARDS</div>
+      <div class="stage4"><div class="hcard"><div class="fc"><b>퇴근몬 ex</b><em>HP 999</em><div class="art">⚡</div><div class="sar">★★ SAR</div></div><div class="bk"></div></div>
+      <div class="gres"><div class="rk">SAR</div><div class="st"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div><div class="gt">포켓몬 카드</div><div class="gv">SAR 10장+</div><div class="gs">보유 중 · 팔 생각 없음</div></div></div></div>
+    <div class="gfl"></div><div class="ghint">→ 다음 뽑기</div>
   </div>
 </section>
 
@@ -638,7 +687,6 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
       <img src="img/wt/poster.jpg" alt="회귀수선전 포스터">
       <div><h3>회귀수선전</h3><div class="mt">네이버웹툰 · 선협 · 회귀<br>재능 없는 지구인이, 죽을 때마다 처음으로 돌아간다</div></div>
       <blockquote id="wtq"><p>나는… 문명사회에서 온 지구인이다.</p><p>나는 특별하지 않다.</p><p>내 능력은… 회귀다.</p></blockquote>
-      <small>※ 대사는 기억 기반 의역 · 이미지 출처: 회귀수선전 (네이버웹툰/WEBTOON)</small>
     </div>
   </div>
 </section>
@@ -747,7 +795,7 @@ const DID0=[
   {n:'배달음식 존나 시켜먹기',a:'배달비로 치킨집 하나 차릴 뻔',r:'티원',v:'VVIP'}
 ];
 let did=store.get('ggya-did11',null)||DID0.map(o=>({...o}));
-$('#did').innerHTML=did.map((c,i)=>`<div class="ln" data-i="${i}"><span class="n" contenteditable data-f="n">${esc(c.n)}</span><span class="v" contenteditable data-f="v">${esc(c.v)}</span><span class="d"><span contenteditable data-f="a">${esc(c.a)}</span> <span class="t">[<span contenteditable data-f="r">${esc(c.r)}</span>]</span></span></div>`).join('');
+$('#did').innerHTML=did.map((c,i)=>`<div class="ln" data-i="${i}"><span class="n" data-f="n">${esc(c.n)}</span><span class="v" data-f="v">${esc(c.v)}</span><span class="d"><span data-f="a">${esc(c.a)}</span> <span class="t">[<span data-f="r">${esc(c.r)}</span>]</span></span></div>`).join('');
 $('#did').addEventListener('input',e=>{const f=e.target.dataset.f,i=e.target.closest('.ln')?.dataset.i;if(f&&i!=null){did[i][f]=e.target.textContent;store.set('ggya-did11',did)}});
 
 /* ── 발로란트: 다이아 → 초월자 → 불멸… 인 줄 알았지만 실버 2 ── */
@@ -817,8 +865,19 @@ function battleStep(d){
 
 
 /* ── 뽑기 몰아보기: 들어오면 네 개가 차례로 ── */
-const gachaSec=$('.gacha');
-const gachaRun=()=>{const b=$('.t1 .gbx');b.style.setProperty('--h',b.clientHeight+'px');gachaSec.classList.remove('run');$('#gcat').classList.remove('on');void gachaSec.offsetWidth;gachaSec.classList.add('run');clearTimeout(gachaRun.t);gachaRun.t=setTimeout(()=>{if(S[cur]===gachaSec){$('#gcat').classList.add('on')}},3700)};
+const gachaSec=$('.gacha');let gi=-1,gBusy=false,gT=[];
+const GX=[['s1','인형뽑기. N백만 원. 레전드 등급.'],['s2','가챠. 수백 회. 천장 찍고 또 돌렸습니다.'],['s3','이치방쿠지. 통털이 네 번. A상 확정.'],['s4','포켓몬 카드. SAR 10장 이상 보유 중.']];
+function gClear(){gT.forEach(clearTimeout);gT=[]}
+function gScene(i){gClear();gi=i;gBusy=true;gachaSec.classList.remove('idle');const G=(ms,f)=>gT.push(setTimeout(f,ms));
+  gachaSec.querySelectorAll('.scn').forEach(x=>x.className='scn '+x.classList[1]);const sc=gachaSec.querySelector('.'+GX[i][0]);
+  const fl=gachaSec.querySelector('.gfl');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+  sc.classList.add('on');const ch=i===1?1300:900,rv=i===1?3000:i===0?2700:i===3?2300:2600;
+  G(ch,()=>sc.classList.add('chg'));
+  G(rv,()=>{fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');sc.classList.add('rev');speak(GX[i][1],{force:1})});
+  G(rv+1600,()=>{gBusy=false;if(i<GX.length-1)gachaSec.classList.add('idle')})}
+function gReveal(){gClear();const sc=gachaSec.querySelector('.'+GX[gi][0]);sc.classList.add('chg','rev');speak(GX[gi][1],{force:1});gBusy=false;if(gi<GX.length-1)gachaSec.classList.add('idle')}
+function gachaStep(d){if(d<0)return false;if(gBusy){gReveal();return true}if(gi<GX.length-1){gScene(gi+1);return true}return false}
+const gachaRun=()=>{gScene(0)};
 
 /* ── 스틸 볼 런: 황금 직사각형 무한 줌 ──
    황금 직사각형은 정사각형을 떼어 낼 때마다 1/φ 로 작아지고 90° 돈다.
@@ -1116,7 +1175,7 @@ const NAR=[
   '올해 영수증입니다. 회사 다니고, 유튜브 릴스 웹툰 보고, 치이카와 사고, 인형뽑기에 돈 꽂고, 운전면허 따서 현재까지 무사고 운전하고, 배달 시키고, 로블록스까지. 합계는 인생 1년. 환불 불가.',
   '다음은 발로란트 티어 공개. 두구두구두구…',
   '',
-  '인형뽑기에 N백만 원. 이치방쿠지 통털이 4번 해서 A상. 포켓몬 카드 SAR 10장 이상 보유 중. 가챠는 수백 번. 도박 아닙니다. 취미입니다. 아닙니다.',
+  '뽑기 결산. 확률 낮은 것만 모았습니다.',
   '웹툰입니다. 쿠키는 한 달에 300개 이상 씁니다. 이번 달 추천작은 회귀수선전. 나는, 문명사회에서 온 지구인이다. 꼭 보세요.',
   '',
   '그리고 로블록스. 다 큰 직장인이 초딩들 사이에서 버텨봤습니다.',
@@ -1171,7 +1230,7 @@ const go=i=>{const n=Math.max(0,Math.min(S.length-1,i));if(n===cur)return;
   if(wiping)return;wiping=true;wipe.classList.toggle('back',n<cur);wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');cur=n;
   setTimeout(()=>{S[n].scrollIntoView({behavior:'instant'});enter(S[n])},440);setTimeout(()=>wiping=false,640);setTimeout(()=>wipe.classList.remove('go'),1000)};
 /* 들어올 때 통일된 등장: 덩어리는 아래에서 흐림→선명, 제목은 왼쪽부터 마스크로 열림 */
-const NOREV=new Set(['stage','sbr']),SKIPC=/^(CANVAS|SCRIPT)$/;
+const NOREV=new Set(['stage','sbr','gacha']),SKIPC=/^(CANVAS|SCRIPT)$/;
 const LBL={corp:'연간 결산 보고',work:'연간 결산 보고',cover:'표지',rcpt:'영수증',valo:'발로란트',battle:'배틀',gacha:'가챠',wtn:'웹툰',trip:'여권',rbx:'로블록스',sbr:'스틸 볼 런',stage:'시상식',end:'엔딩'};
 const secKey=el=>Object.keys(LBL).find(k=>el.classList.contains(k))||'';
 function reveal(el){if(still||document.body.classList.contains('fake')||NOREV.has(secKey(el)))return;const kids=[...el.children].filter(c=>!SKIPC.test(c.tagName)&&c.classList.contains('pz')&&!c.classList.contains('sbro'));
@@ -1185,7 +1244,7 @@ S.forEach(el=>[...el.children].forEach((c,i)=>{if(!SKIPC.test(c.tagName)&&getCom
   addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;spot.classList.add('on')});
   document.addEventListener('pointerleave',()=>{tx=ty=0;spot.classList.remove('on')});
   if(!still)(function loop(){mx+=(tx-mx)*.06;my+=(ty-my)*.06;sx+=(px-sx)*.14;sy+=(py-sy)*.14;rs.setProperty('--mx',mx.toFixed(4));rs.setProperty('--my',my.toFixed(4));spot.style.transform=`translate(${sx}px,${sy}px)`;requestAnimationFrame(loop)})()}
-const step=d=>{const c=S[cur];if(document.body.classList.contains('fake')&&cur===FK-1&&d>0)return fendRun();if(c===sbrSec&&sbrStep(d))return;if(c===valoSec&&vbusy&&d>0)return;if(c===brainSec&&brainStep(d))return;if(c===tripSec&&tripStep(d))return;if(c===battleSec&&battleStep(d))return;if(c===stage&&awStep(d))return;go(cur+d)};
+const step=d=>{const c=S[cur];if(c===gachaSec&&gachaStep(d))return;if(document.body.classList.contains('fake')&&cur===FK-1&&d>0)return fendRun();if(c===sbrSec&&sbrStep(d))return;if(c===valoSec&&vbusy&&d>0)return;if(c===brainSec&&brainStep(d))return;if(c===tripSec&&tripStep(d))return;if(c===battleSec&&battleStep(d))return;if(c===stage&&awStep(d))return;go(cur+d)};
 let lastEl=null;
 function enter(el){if(el===lastEl)return;lastEl=el;const was=seen;cur=seen=S.indexOf(el);if(was!==cur)reveal(el);
   if(el===battleSec&&was<cur){battleReset();battleStep(1)}
