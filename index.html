@@ -987,10 +987,10 @@ function bigText(t){const e=$('#bigtx');e.textContent=t;e.style.fontSize=`min(${
 /* ── 슬라이드 이동 (키보드) ── */
 const deck=$('#deck'),S=[...document.querySelectorAll('.s')];
 const battleSec=$('.battle');
-let cur=0;
+let cur=0,seen=0;
 const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S[cur].scrollIntoView({behavior:still?'auto':'smooth'})};
 const step=d=>{const c=S[cur];if(c===sbrSec&&sbrStep(d))return;if(c===valoSec&&vbusy&&d>0)return;if(c===brainSec&&brainStep(d))return;if(c===tripSec&&tripStep(d))return;if(c===battleSec&&battleStep(d))return;if(c===stage&&awStep(d))return;go(cur+d)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const was=cur,el=e.target;cur=S.indexOf(el);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const was=seen,el=e.target;cur=seen=S.indexOf(el);
   if(el===battleSec&&was<cur){battleReset();battleStep(1)}
   if(el===stage&&was<cur)showAw(0);
   if(el===valoSec)valoRun();
