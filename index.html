@@ -556,11 +556,12 @@ const DID0=[
   {n:'로블록스 하기',a:'초딩한테 패드립 맞고 현타',r:'초딩 서버',v:'고인물'},
   {n:'치이카와 굿즈 사기',a:'쟤도 울고 나도 울면서 결제',r:'야르',v:'증가 중'},
   {n:'인형뽑기 존나 많이 하기',a:'집게한테 N백만원 헌납. 인형은 방에 쌓임',r:'예?',v:'N백만원'},
+  {n:'운전면허 따기',a:'따자마자 바로 그랜저 HG 3.0 끌고 다님',r:'초보운전',v:'HG 3.0'},
   {n:'배달음식 존나 시켜먹기',a:'배달비로 치킨집 하나 차릴 뻔',r:'티원',v:'VVIP'}
 ];
-let did=store.get('ggya-did7',null)||DID0.map(o=>({...o}));
+let did=store.get('ggya-did8',null)||DID0.map(o=>({...o}));
 $('#did').innerHTML=did.map((c,i)=>`<div class="ln" data-i="${i}"><span class="n" contenteditable data-f="n">${esc(c.n)}</span><span class="v" contenteditable data-f="v">${esc(c.v)}</span><span class="d"><span contenteditable data-f="a">${esc(c.a)}</span> <span class="t">[<span contenteditable data-f="r">${esc(c.r)}</span>]</span></span></div>`).join('');
-$('#did').addEventListener('input',e=>{const f=e.target.dataset.f,i=e.target.closest('.ln')?.dataset.i;if(f&&i!=null){did[i][f]=e.target.textContent;store.set('ggya-did7',did)}});
+$('#did').addEventListener('input',e=>{const f=e.target.dataset.f,i=e.target.closest('.ln')?.dataset.i;if(f&&i!=null){did[i][f]=e.target.textContent;store.set('ggya-did8',did)}});
 
 /* ── 발로란트: 다이아 → 초월자 → 불멸… 인 줄 알았지만 실버 2 ── */
 const valoSec=$('.valo');let vbusy=false,vrun=0;
@@ -710,6 +711,7 @@ const AW=[
   {t:'로블록스 고인물상',p:'초딩한테 욕먹고 진심으로 빡침'},
   {t:'치이카와 노예상',p:'월급 = 치이카와 굿즈'},
   {t:'집게 기부천사상',p:'인형뽑기 기계에 N백만원 기부'},
+  {t:'초보운전 그랜저상',p:'면허 잉크도 안 말랐는데 HG 3.0 끌고 다님'},
   {t:'배민 VVIP상',p:'사장님이 내 주소 외움'}
 ];
 const AWBG=['#2a9df4','#e8473b','#1fae6b','#7b4ce0','#f08a24','#18a3a3','#d43f8d','#3b5bdb'];
@@ -725,7 +727,7 @@ function awStep(d){
   if(ai<AW.length){const a=AW[ai++];stage.style.background=AWBG[(ai-1)%AWBG.length];awText(`AWARD ${ai} / ${AW.length}`,a.t,a.p);b.textContent='나';b.className='big';void b.offsetWidth;
     sfx('sfx/inv.mp3');if(still){awSettle();return true}
     b.classList.add('go');awBusy=true;awT=setTimeout(awSettle,1750);return true}
-  if(!stage.classList.contains('fin')){stage.classList.add('fin');stage.style.background='#2a9df4';awText('ALL 8 AWARDS','수상자: 전원 나','2026 · 셀프 시상식 끝');b.textContent='전부 나';b.className='big';void b.offsetWidth;b.classList.add(still?'done':'go');
+  if(!stage.classList.contains('fin')){stage.classList.add('fin');stage.style.background='#2a9df4';awText(`ALL ${AW.length} AWARDS`,'수상자: 전원 나','2026 · 셀프 시상식 끝');b.textContent='전부 나';b.className='big';void b.offsetWidth;b.classList.add(still?'done':'go');
     sfx('sfx/inv.mp3');stopSpeak();cap.textContent='전 부문 수상자는, 전부 나.';cap.classList.add('on');clearTimeout(capT);capT=setTimeout(()=>cap.classList.remove('on'),4000);clearTimeout(awT);awT=setTimeout(()=>{if(S[cur]===stage)bgPlay('wiggle')},800);return true}
   return false}
 showAw();
@@ -905,7 +907,7 @@ function bgFor(el){for(const [c,k] of SEC_BG)if(el.classList.contains(c))return 
 const NAR=[
   '지금부터 제 2026년 결산을 시작하겠습니다. 저는 한마디도 안 합니다. 얘가 다 합니다.',
   '',
-  '올해 영수증입니다. 회사 다니고, 유튜브 릴스 웹툰 보고, 치이카와 사고, 인형뽑기에 돈 꽂고, 배달 시키고, 로블록스까지. 합계는 인생 1년. 환불 불가.',
+  '올해 영수증입니다. 회사 다니고, 유튜브 릴스 웹툰 보고, 치이카와 사고, 인형뽑기에 돈 꽂고, 면허 따자마자 그랜저 HG 3.0 끌고 다니고, 배달 시키고, 로블록스까지. 합계는 인생 1년. 환불 불가.',
   '다음은 발로란트 티어 공개. 두구두구두구…',
   '',
   '인형뽑기에 N백만 원. 이치방쿠지 통털이 4번 해서 A상. 포켓몬 카드 SAR 10장 이상 보유 중. 가챠는 수백 번. 도박 아닙니다. 취미입니다. 아닙니다.',
