@@ -401,7 +401,7 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
     <p class="year" aria-label="2026">2<span class="bh"></span>26</p>
     <h1>올해 나 뭐 했냐</h1>
     <p>1년 동안 열심히 산 척한 나에 대한 공식 결산. 반박 시 니 말이 맞음.</p>
-    <p class="key">→ / 스페이스: 다음 · ←: 이전 · R: 영역전개 · 1~5: 밈</p>
+    <p class="key">→ / 스페이스: 다음 · ←: 이전 · R: 영역전개 · N: 나레이션 끄기/켜기 · 1~5: 밈</p>
   </div>
 </section>
 
@@ -850,7 +850,7 @@ function sCrack(){const a=ac();if(!a)return;const t=a.currentTime,n=noise(.25),f
   const o=a.createOscillator(),g2=a.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(40,t+.3);env(g2,t,.002,.7,.3);o.connect(g2).connect(a.destination);o.start(t);o.stop(t+.4)}
 function sShatter(){const a=ac();if(!a)return;const t=a.currentTime;sCrack();for(let i=0;i<26;i++){const o=a.createOscillator(),g=a.createGain(),st=t+Math.random()*.7;o.type='sine';o.frequency.value=2500+Math.random()*5000;env(g,st,.002,.12*Math.random()+.03,.15+Math.random()*.3);o.connect(g).connect(a.destination);o.start(st);o.stop(st+.6)}
   const n=noise(.9),f=a.createBiquadFilter(),g=a.createGain();f.type='highpass';f.frequency.value=3000;env(g,t,.005,.35,.8);n.connect(f).connect(g).connect(a.destination);n.start(t)}
-function sVoice(){return;const au=new Audio('sfx/ryoiki.mp3');au.play().catch(()=>{speak('りょういき、てんかい',{force:1,lang:'ja-JP',rate:.75,pitch:.6})})}
+function sVoice(){speak('りょういき、てんかい',{force:1,lang:'ja-JP',rate:.75,pitch:.6})}
 const T=(ms,f)=>timers.push(setTimeout(f,ms));
 function endDomain(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);raf=0;dom.classList.add('off');stopSpeak();if(typeof cur!=='undefined'&&cur===0)setTimeout(()=>say(NAR[0]),400)}
 function domain(){
@@ -918,7 +918,7 @@ let voiceOn=true,capT=0;const cap=$('#cap');
 let curAu=null,gttsOk=true;
 function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(curAu){curAu.onended=curAu.onerror=null;curAu.pause();curAu=null}}
 function webSpeak(t,o,done){try{const u=new SpeechSynthesisUtterance(t);u.lang=o.lang||'ko-KR';u.rate=o.rate||1.08;u.pitch=o.pitch||1;const v=speechSynthesis.getVoices().find(x=>x.lang.startsWith((o.lang||'ko').slice(0,2)));if(v)u.voice=v;u.onend=done;speechSynthesis.speak(u)}catch(e){done&&done()}}
-function speak(t,o={},done){return false;if(!voiceOn&&!o.force)return false;stopSpeak();t=t.replace(/[()…·~]/g,' ').replace(/\s+/g,' ').trim();if(!t)return false;
+function speak(t,o={},done){if(!voiceOn&&!o.force)return false;stopSpeak();t=t.replace(/[()…·~]/g,' ').replace(/\s+/g,' ').trim();if(!t)return false;
   if(!gttsOk){webSpeak(t,o,done);return true}
   const au=new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${(o.lang||'ko').slice(0,2)}&q=${encodeURIComponent(t.slice(0,190))}`);curAu=au;au.playbackRate=o.rate>1.2?1.25:1.12;
   au.onended=()=>{if(curAu===au)curAu=null;done&&done()};
