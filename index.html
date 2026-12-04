@@ -299,25 +299,6 @@ main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:sm
 .bp.on .stamp{animation:stampin .35s .45s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes stampin{to{opacity:.9;transform:rotate(-12deg) scale(1)}}
 .bp.vn .m{background:repeating-linear-gradient(-45deg,#fff 0 14px,#f6faf7 14px 28px)}
-/* ── 출연진 소개 (릴스 에딧 스타일) ── */
-.crew{background:#fbfbfb;color:#111;padding:0;overflow:hidden}
-.crew .bgtx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(90px,18vw,260px)/.9 "Anton",sans-serif;color:#0000000a;letter-spacing:.02em;text-align:center;pointer-events:none}
-.ch{position:absolute;left:50%;bottom:9vh;height:74vh;translate:-50% 0;display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none}
-.ch img{height:calc(100% - 64px);width:auto;max-width:80vw;object-fit:contain;filter:drop-shadow(0 18px 24px #0002)}
-.ch figcaption{margin-top:10px;text-align:center}
-.ch b{display:block;font:900 clamp(20px,2.6vw,30px)/1.1 "Noto Sans KR",sans-serif;letter-spacing:-.01em}
-.ch small{font-size:clamp(12px,1.4vw,15px);color:#777}
-.ch.show{animation:chin 2.6s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes chin{0%{opacity:0;transform:scale(1.07) translateY(14px);filter:blur(6px)}14%{opacity:1;transform:none;filter:none}84%{opacity:1;transform:scale(1.015)}100%{opacity:0;transform:scale(1.02);filter:blur(3px)}}
-.grp{position:absolute;inset:0 0 9vh;display:flex;align-items:flex-end;justify-content:center;gap:clamp(0px,1vw,16px);opacity:0;pointer-events:none}
-.grp img{height:52vh;width:auto;max-width:24vw;object-fit:contain;filter:drop-shadow(0 14px 18px #0002);transform:translateY(20px);opacity:0}
-.grp.show{opacity:1}
-.grp.show img{animation:grpin .6s cubic-bezier(.2,1.3,.4,1) forwards}
-.grp.show img:nth-child(2){animation-delay:.08s}.grp.show img:nth-child(3){animation-delay:.16s}.grp.show img:nth-child(4){animation-delay:.24s}
-@keyframes grpin{to{transform:none;opacity:1}}
-.grp h3{position:absolute;left:0;right:0;top:12vh;margin:0;text-align:center;font:900 clamp(28px,4.4vw,56px)/1 "Noto Sans KR",sans-serif;letter-spacing:-.03em}
-.grp h3 small{display:block;margin-top:10px;font:400 13px "Anton",sans-serif;letter-spacing:.45em;color:#999}
-.crew .wm{position:absolute;left:50%;bottom:3vh;translate:-50% 0;font:400 11px "Anton",sans-serif;letter-spacing:.5em;color:#bbb}
 /* ── 하단 표시 ── */
 #cap{position:fixed;left:50%;top:14px;translate:-50% 0;z-index:11;max-width:min(880px,88vw);padding:10px 20px;border-radius:14px;background:#0b0c12d9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f4f4f6;font-size:clamp(14px,1.6vw,17px);line-height:1.5;text-align:center;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s;pointer-events:none;box-shadow:0 6px 30px #0006}
 #cap.on{opacity:1;transform:none}
@@ -405,16 +386,6 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
     <p>1년 동안 열심히 산 척한 나에 대한 공식 결산. 반박 시 니 말이 맞음.</p>
     <p class="key">→ / 스페이스: 다음 · ←: 이전 · R: 영역전개 · N: 나레이션 끄기/켜기 · 1~5: 밈</p>
   </div>
-</section>
-
-<section class="s crew">
-  <div class="bgtx">CAST<br>2026</div>
-  <figure class="ch"><img src="img/crew/gojo.png" alt="고죠 사토루" onerror="this.style.display='none'"><figcaption><b>고죠 사토루</b><small>올해 인트로 담당 · 지는 거에요? 이겨.</small></figcaption></figure>
-  <figure class="ch"><img src="img/crew/jett.png" alt="제트" onerror="this.style.display='none'"><figcaption><b>제트</b><small>내 실버 2랑은 아무 상관 없음</small></figcaption></figure>
-  <figure class="ch"><img src="img/crew/chiikawa.png" alt="치이카와" onerror="this.style.display='none'"><figcaption><b>치이카와</b><small>내 월급 가져간 놈</small></figcaption></figure>
-  <figure class="ch"><img src="img/crew/johnny.png" alt="죠니 죠스타" onerror="this.style.display='none'"><figcaption><b>죠니 죠스타</b><small>손톱 돌리는 형 (광고)</small></figcaption></figure>
-  <div class="grp"><h3>2026 나를 만든 놈들<small>STARRING · 나</small></h3><img src="img/crew/gojo.png" alt=""><img src="img/crew/jett.png" alt=""><img src="img/crew/chiikawa.png" alt=""><img src="img/crew/johnny.png" alt=""></div>
-  <span class="wm">GGYA · EDIT</span>
 </section>
 
 <section class="s rcpt">
@@ -536,7 +507,7 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
 
 </main>
 <div id="cap" role="status" aria-live="polite"></div><div id="toast"></div><div id="catpop" aria-hidden="true"></div><div id="bigtx" aria-hidden="true"></div>
-<nav><span id="cnt">1 / 11</span><div class="pb"><i id="prog"></i></div></nav>
+<nav><span id="cnt">1 / 10</span><div class="pb"><i id="prog"></i></div></nav>
 
 <script>
 {
@@ -670,13 +641,6 @@ let tbcAu=null;
 function sbrStop(){cancelAnimationFrame(sraf);sraf=0;if(tbcAu){tbcAu.pause();tbcAu=null}}
 const sbrStep=d=>{if(d<0||sbrSec.classList.contains('stop'))return false;sbrStop();sbrSec.classList.add('stop');stopSpeak();bgStop();tbcAu=sfx('sfx/tbc.mp3',()=>say('투 비 컨티뉴드…'));return true};
 addEventListener('resize',()=>{if(sraf)sbrSize()});
-
-/* ── 출연진: 들어오면 한 명씩 → 단체샷 (릴스 타이밍) ── */
-const crewSec=$('.crew');let crewT=[];
-function crewRun(){crewT.forEach(clearTimeout);crewT=[];const ch=[...crewSec.querySelectorAll('.ch')],g=crewSec.querySelector('.grp');ch.forEach(c=>c.classList.remove('show'));g.classList.remove('show');
-  if(still){g.classList.add('show');return}
-  ch.forEach((c,i)=>crewT.push(setTimeout(()=>{c.classList.remove('show');void c.offsetWidth;c.classList.add('show')},150+i*2620)));
-  crewT.push(setTimeout(()=>g.classList.add('show'),150+ch.length*2620))}
 
 /* ── 여행: → 누를 때마다 탑승권 한 장 ── */
 const tripSec=$('.trip'),TRS=['6월에 일본 다녀왔습니다. 엔화 다 쓰고 캐리어는 굿즈로 꽉 채워 옴.','9월엔 베트남 출장. 쌀국수는 맛있었습니다. 일은 아니었습니다.','그리고 12월 20일, 또 베트남 출장 갑니다. 자의 아닙니다. 베트남은 이제 그만 가고 싶습니다. 제발.','그리고 내년 1월. 일본 또 갑니다. 반성 안 합니다.'];
@@ -896,17 +860,16 @@ dom.addEventListener('click',e=>{if(e.target.id==='skip')return endDomain();star
 
 /* ── 페이지별 브금: sfx/bgm/*.mp3 (없으면 조용히 넘어감). M 키로 전체 음소거 ── */
 const VOL=.45;
-const BG={crew:['sfx/bgm/crew.mp3',VOL,0],rcpt:['sfx/bgm/rcpt.mp3',VOL,1],valo:['sfx/bgm/valo.mp3',VOL,0],battle:['sfx/bgm/battle.mp3',VOL,1],battleWin:['sfx/win-poke.mp3',VOL,0],wiggle:['sfx/bgm/crew.mp3',VOL,1],gacha:['sfx/bgm/gacha.mp3',VOL,1],trip:['sfx/bgm/trip.mp3',VOL,1],rbx:['sfx/bgm/rbx.mp3',VOL,1],sbr:['sfx/bgm/sbr.mp3',VOL,1]};
+const BG={rcpt:['sfx/bgm/rcpt.mp3',VOL,1],valo:['sfx/bgm/valo.mp3',VOL,0],battle:['sfx/bgm/battle.mp3',VOL,1],battleWin:['sfx/win-poke.mp3',VOL,0],wiggle:['sfx/bgm/crew.mp3',VOL,1],gacha:['sfx/bgm/gacha.mp3',VOL,1],trip:['sfx/bgm/trip.mp3',VOL,1],rbx:['sfx/bgm/rbx.mp3',VOL,1],sbr:['sfx/bgm/sbr.mp3',VOL,1]};
 let bgAu=null,bgKey='',bgMute=false;
 function bgStop(){if(bgAu){bgAu.pause();bgAu=null}bgKey=''}
 function bgPlay(k){return;if(bgKey===k&&bgAu)return;bgStop();if(bgMute||!BG[k])return;const [src,vol,loop]=BG[k];const a=new Audio(src);a.volume=vol;a.loop=!!loop;a.play().catch(()=>{});bgAu=a;bgKey=k}
-const SEC_BG=new Map([['crew','crew'],['rcpt','rcpt'],['battle','battle'],['gacha','gacha'],['trip','trip'],['rbx','rbx'],['sbr','sbr']]);
+const SEC_BG=new Map([['rcpt','rcpt'],['battle','battle'],['gacha','gacha'],['trip','trip'],['rbx','rbx'],['sbr','sbr']]);
 function bgFor(el){for(const [c,k] of SEC_BG)if(el.classList.contains(c))return k;return ''}
 
 /* ── 나레이션: 페이지마다 자막 + 음성(한국어 TTS). N 키로 음성 끄기 ── */
 const NAR=[
   '지금부터 제 2026년 결산을 시작하겠습니다. 저는 한마디도 안 합니다. 얘가 다 합니다.',
-  '',
   '올해 영수증입니다. 회사 다니고, 유튜브 릴스 웹툰 보고, 치이카와 사고, 인형뽑기에 돈 꽂고, 면허 따자마자 그랜저 HG 3.0 끌고 다니고, 배달 시키고, 로블록스까지. 합계는 인생 1년. 환불 불가.',
   '다음은 발로란트 티어 공개. 두구두구두구…',
   '',
@@ -957,7 +920,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   if(el===battleSec&&was<cur){battleReset();battleStep(1)}
   if(el===stage&&was<cur)showAw(0);
   if(el===valoSec)valoRun();
-  if(el===crewSec&&was!==cur)crewRun();
   if(el===gachaSec)gachaRun();
   if(el===sbrSec){sbrSec.classList.remove('stop');sbrStart();if(was!==cur)sfx('sfx/chumimi.mp3')}else sbrStop();
   if(el===brainSec&&was<cur)brainReset();
