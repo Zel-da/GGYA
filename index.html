@@ -193,31 +193,6 @@ body.fake #grain,body.fake #leak,body.fake #spot,body.fake #vig{display:none}
 #me.hit,#foe.hit{animation:hit .5s steps(2) 2}
 @keyframes hit{50%{opacity:0}}
 #foe.faint{transform:translateY(40%);opacity:0}
-/* ── 시상식: 인빈시블 타이틀카드 ── */
-.stage{background:#101418;color:#fff;overflow:hidden;transition:background .35s}
-.inv{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:padding .5s}
-.inv .no{font:400 14px "Anton",sans-serif;letter-spacing:.45em;opacity:.85}
-.inv .an{font:900 clamp(26px,4.2vw,50px)/1.15 "Noto Sans KR",sans-serif;margin-top:12px;text-shadow:0 3px 0 #0003}
-.inv .ap{font-size:clamp(14px,1.7vw,18px);opacity:.9;margin-top:6px}
-.inv .big{font:400 clamp(140px,32vh,320px)/1 "Black Han Sans",sans-serif;color:#f9e21b;-webkit-text-stroke:9px #12307a;paint-order:stroke fill;text-shadow:0 12px 0 #12307a,0 26px 40px #0006;margin-top:3vh;opacity:0;white-space:nowrap}
-.inv .big.go{animation:invsh 1.7s cubic-bezier(.3,0,.3,1) forwards}
-.inv .big.done{opacity:1;animation:none}
-@keyframes invsh{0%{opacity:0;transform:translateX(-70vw)}9%{opacity:1;transform:translateX(20vw)}19%{transform:translateX(-15vw)}29%{transform:translateX(11vw)}39%{transform:translateX(-8vw)}49%{transform:translateX(5vw)}59%{transform:translateX(-3vw)}69%{transform:translateX(2vw)}79%{transform:translateX(-1vw)}88%,100%{opacity:1;transform:none}}
-.stage .mark{position:absolute;right:6vw;bottom:0;height:90vh;aspect-ratio:312/1000;z-index:0;transform:translateX(calc(100% + 12vw));opacity:0;transition:transform .9s cubic-bezier(.2,1.1,.3,1),opacity .3s;filter:drop-shadow(0 20px 30px #0005);pointer-events:none}
-.stage.fin .mark{transform:none;opacity:1}
-.mark img{position:absolute;inset:0;width:100%;height:100%}
-.mark .mkt{clip-path:inset(0 0 49.4% 0);transform-origin:50% 0}
-.mark .mkb{clip-path:inset(50% 0 0 0);transform-origin:50% 100%}
-/* 그루브: 112BPM. 박마다 무릎 바운스, 두 박에 한 번 골반이 앞뒤로 살짝 흔들림 */
-.stage.fin .mark{transform-origin:50% 100%;animation:mkbob .536s 1s infinite,mksway 2.144s 1s infinite}
-@keyframes mksway{0%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}25%{rotate:.35deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{rotate:0deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}75%{rotate:-.35deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}}
-.stage.fin .mark .mkt{animation:grvT 1.072s 1s infinite}
-.stage.fin .mark .mkb{animation:grvB 1.072s 1s infinite}
-@keyframes mkbob{0%{scale:1 1;translate:0 0;animation-timing-function:cubic-bezier(.2,.7,.3,1)}18%{scale:1.008 .978;translate:0 .6%;animation-timing-function:cubic-bezier(.4,0,.4,1)}60%{scale:.998 1.004;translate:0 -.5%;animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{scale:1 1;translate:0 0}}
-@keyframes grvT{0%{transform:skewX(0deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}22%{transform:skewX(5.2deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}36%{transform:skewX(3.6deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{transform:skewX(0.4deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}72%{transform:skewX(-3deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}88%{transform:skewX(-0.8deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{transform:skewX(0deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}}
-@keyframes grvB{0%{transform:skewX(0deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}22%{transform:skewX(-5.2deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}36%{transform:skewX(-3.6deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{transform:skewX(-0.4deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}72%{transform:skewX(3deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}88%{transform:skewX(0.8deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{transform:skewX(0deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}}
-.stage.fin .inv{align-items:flex-start;text-align:left;padding-left:8vw}
-.stage.fin .big{font-size:clamp(110px,24vh,240px)}
 /* ── 엔딩 ── */
 .end{background:#050505;color:#fff}
 .end .in{align-items:center;text-align:center;gap:18px}
@@ -786,16 +761,6 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
 
 </section>
 
-<section class="s stage" id="stage">
-  <div class="mark" aria-label="마크 그레이슨"><img class="mkt" src="img/mark.png" alt=""><img class="mkb" src="img/mark.png" alt=""></div>
-  <div class="inv">
-    <span class="no" id="awNo"></span>
-    <div class="an" id="awN"></div>
-    <div class="ap" id="awP"></div>
-    <div class="big" id="awBig">나</div>
-  </div>
-</section>
-
 <section class="s end">
   <div class="in">
     <span class="lb">SEASON 2026 · COMPLETE</span>
@@ -1035,7 +1000,7 @@ function awStep(d){
   if(!stage.classList.contains('fin')){stage.classList.add('fin');stage.style.background='#2a9df4';awText(`ALL ${AW.length} AWARDS`,'수상자: 전원 나','2026 · 셀프 시상식 끝');b.textContent='전부 나';b.className='big';void b.offsetWidth;b.classList.add(still?'done':'go');
     sfx('sfx/inv.mp3');stopSpeak();cap.textContent='전 부문 수상자는, 전부 나.';cap.classList.add('on');clearTimeout(capT);capT=setTimeout(()=>cap.classList.remove('on'),4000);clearTimeout(awT);awT=setTimeout(()=>{if(S[cur]===stage)bgPlay('wiggle')},800);return true}
   return false}
-showAw();
+if(stage)showAw();
 
 /* ── 엔딩 브금: index.html 옆의 bgm.mp3 ── */
 const bgm=$('#bgm');
@@ -1229,7 +1194,6 @@ const NAR=[
   '',
   '그리고 로블록스. 다 큰 직장인이 초딩들 사이에서 버텨봤습니다.',
   '죠죠 7부 스틸 볼 런. 손톱을 황금 장방형으로 돌려서 쏘는 무한의 회전. 그리고 광고입니다. 죠죠 이번에 나온 거 재밌읍니다. 꼭 보세요.',
-  '2026 셀프 시상식. 수상자를 발표합니다.',
   '올해도 존나 수고했다. 구라임. 2027도 야르.'
 ];
 let voiceOn=true,capT=0;const cap=$('#cap');
