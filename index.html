@@ -181,7 +181,7 @@ body.fake #grain,body.fake #leak,body.fake #spot,body.fake #vig{display:none}
 .end{background:#050505;color:#fff}
 .end .in{align-items:center;text-align:center;gap:18px}
 .end .lb{font:400 clamp(14px,1.8vw,18px) "Anton",sans-serif;letter-spacing:.5em;color:#bfa46a}
-.end h2{font:400 clamp(64px,13vw,170px)/.95 "Black Han Sans",sans-serif;letter-spacing:0;background:linear-gradient(100deg,#8a6a2f 0%,#f7e2a6 30%,#fff 45%,#d9b25e 60%,#8a6a2f 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.end h2{font:400 clamp(56px,min(13vw,17vh),170px)/.95 "Black Han Sans",sans-serif;letter-spacing:0;background:linear-gradient(100deg,#8a6a2f 0%,#f7e2a6 30%,#fff 45%,#d9b25e 60%,#8a6a2f 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{0%{background-position:100% 0}100%{background-position:-150% 0}}
 .end p{margin:0;color:#a9a39a}
 .end .bgm{font-size:13px;color:#7d776d;opacity:0;transition:opacity .8s}
@@ -331,18 +331,50 @@ body.fake #grain,body.fake #leak,body.fake #spot,body.fake #vig{display:none}
 .takel{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,#fff6 0,#0000 60%),#0007;opacity:0;pointer-events:none;transition:opacity .35s}
 .takel.on{opacity:1}
 .takel .kids{display:flex;gap:9%;width:70%;justify-content:center;height:46%;align-items:flex-end}
-.kid{position:relative;width:12%;aspect-ratio:1/2.1;animation:lhop .52s ease-in-out infinite alternate}
-.kid:nth-child(2){animation-delay:-.26s}.kid:nth-child(3){animation-delay:-.13s}
+.kid{position:relative;width:12%;aspect-ratio:1/2.1}
+.kid:nth-child(2){animation-delay:-.06s}.kid:nth-child(3){animation-delay:-.12s}
 .kid i{position:absolute;display:block;border-radius:2px}
 .kid .h{left:24%;top:0;width:52%;height:24%;background:#f6c94c}
 .kid .h::before,.kid .h::after{content:"";position:absolute;top:38%;width:12%;height:14%;background:#222;border-radius:50%}
 .kid .h::before{left:28%}.kid .h::after{right:28%}
 .kid .t{left:12%;top:25%;width:76%;height:37%;background:var(--sh,#e94b3c)}
 .kid .al{top:25%;left:-10%;width:22%;height:36%;background:#f6c94c}
-.kid .ar{top:25%;right:-10%;width:22%;height:36%;background:#f6c94c;transform-origin:50% 0;transform:rotate(155deg)}
+.kid .ar{top:25%;right:-10%;width:22%;height:36%;background:#f6c94c}
 .kid .ll,.kid .lr{top:62%;width:37%;height:38%;background:#3b8f3b}.kid .ll{left:12%}.kid .lr{right:12%}
-.kid b{position:absolute;z-index:2;left:34%;top:-15%;font:900 clamp(30px,4.6vw,60px)/1 "Black Han Sans",sans-serif;color:#46e04a;-webkit-text-stroke:2px #0a3d0c;paint-order:stroke fill;transform:rotate(-8deg)}
-@keyframes lhop{0%{transform:translate(-55%,0) rotate(-6deg)}45%{transform:translate(0,-14%)}100%{transform:translate(55%,0) rotate(6deg)}}
+@keyframes ldance{0%,100%{transform:translate(-45%,0) rotate(-5deg);animation-timing-function:cubic-bezier(.3,.6,.5,1)}25%{transform:translate(0,-26%) rotate(0);animation-timing-function:cubic-bezier(.5,0,.7,.4)}50%{transform:translate(45%,0) rotate(5deg);animation-timing-function:cubic-bezier(.3,.6,.5,1)}75%{transform:translate(0,-26%) rotate(0);animation-timing-function:cubic-bezier(.5,0,.7,.4)}}
+/* L을 가져가 → 크림치즈 허니 → 야채 → 셀카 */
+.dn .lg,.dn .pc{display:none;position:absolute;z-index:2;font:900 clamp(26px,4.2vw,56px)/1 "Black Han Sans",sans-serif;color:#46e04a;-webkit-text-stroke:2px #0a3d0c;paint-order:stroke fill}
+.dn .lg{left:30%;top:-16%;transform:rotate(-8deg)}
+.dn .pc{left:-55%;top:8%;font-size:clamp(20px,3vw,40px);-webkit-text-stroke:0}
+.dn .al,.dn .ar,.dn .ll,.dn .lr{transform-origin:50% 0}
+.scr.mv1 .dn{animation:ldance .9s linear infinite}
+.scr.mv1 .dn .lg{display:block}
+.scr.mv1 .dn .ar{animation:none;transform:rotate(132deg)}
+.scr.mv1 .dn .al{animation:larm .45s ease-in-out infinite alternate}
+.scr.mv1 .dn .ll{animation:lleg .9s linear infinite}.scr.mv1 .dn .lr{animation:lleg .9s linear infinite reverse}
+.scr.mv2 .dn{animation:pbj .42s ease-in-out infinite alternate}
+.scr.mv2 .dn .ar,.scr.mv2 .dn .al{animation:pbja .42s ease-in-out infinite alternate}
+.scr.mv2 .dn .ll{animation:pbjl .42s ease-in-out infinite alternate}.scr.mv2 .dn .lr{animation:pbjl .42s ease-in-out infinite alternate-reverse}
+@keyframes pbj{from{transform:translate(-22%,0) rotate(-9deg)}to{transform:translate(22%,-8%) rotate(9deg)}}
+@keyframes pbja{from{transform:rotate(160deg)}to{transform:rotate(200deg)}}
+@keyframes pbjl{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.scr.mv3 .dn{animation:veg .55s ease-in-out infinite alternate}
+.scr.mv3 .dn .ar{animation:vega .275s ease-in-out infinite alternate}
+.scr.mv3 .dn .ar::after{content:"";position:absolute;left:25%;top:85%;width:50%;height:150%;border-radius:3px;background:linear-gradient(#f4f8e6 0 35%,#4cb84c 35%)}
+.scr.mv3 .dn .al{animation:none;transform:rotate(25deg)}
+@keyframes veg{from{transform:translateX(-38%) rotate(-4deg)}to{transform:translateX(38%) rotate(4deg)}}
+@keyframes vega{from{transform:rotate(205deg)}to{transform:rotate(250deg)}}
+.scr.mv4 .dn{animation:none;transform:rotate(-5deg)}
+.scr.mv4 .dn .h{transform:rotate(-10deg)}
+.scr.mv4 .dn .ar{animation:none;transform:rotate(222deg)}
+.scr.mv4 .dn .ar::after{content:"";position:absolute;left:-30%;top:88%;width:160%;height:42%;border-radius:3px;background:#1b1b22;box-shadow:inset 0 0 0 2px #555}
+.scr.mv4 .dn .al{animation:none;transform:rotate(-150deg)}
+.scr.mv4 .dn .pc{display:block}
+.takel .fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.scr.mv4 .takel .fl{animation:camfl .7s ease-out}
+@keyframes camfl{0%{opacity:.95}100%{opacity:0}}
+@keyframes lleg{0%,50%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-16deg)}}
+@keyframes larm{from{transform:rotate(10deg)}to{transform:rotate(45deg)}}
 .takel .tl{margin-top:4%;font:400 clamp(40px,8vw,104px)/1 "Black Han Sans",sans-serif;color:#46e04a;-webkit-text-stroke:3px #0a3d0c;paint-order:stroke fill;text-shadow:0 6px 0 #0a3d0c;animation:tlpop .52s ease-in-out infinite alternate}
 @keyframes tlpop{from{transform:rotate(-3deg) scale(1)}to{transform:rotate(3deg) scale(1.06)}}
 .rbx{background:#0e1116;padding:clamp(16px,4vh,40px) clamp(16px,4vw,48px)}
@@ -420,7 +452,7 @@ body.fake #grain,body.fake #leak,body.fake #spot,body.fake #vig{display:none}
 .rcat{position:absolute;left:calc(50% + min(240px,40vw));bottom:12vh;width:clamp(90px,11vw,150px);border-radius:14px;border:4px solid #fff;box-shadow:0 12px 30px -12px #0006;rotate:6deg}
 .vcat{position:absolute;z-index:2;right:max(7vw,20px);top:50%;margin-top:-90px;width:clamp(110px,14vw,190px);border-radius:16px;border:4px solid #fff;opacity:0;transform:scale(.5) rotate(-10deg);transition:opacity .2s,transform .4s cubic-bezier(.2,1.6,.4,1)}
 .vcat.on{opacity:1;transform:rotate(-4deg)}
-.ecat{display:block;width:clamp(100px,12vw,160px);margin:18px auto 0;border-radius:14px}
+.ecat{display:block;width:auto;height:min(26vh,240px);margin:10px auto 0;border-radius:14px}
 .icat{height:1.15em;width:auto;vertical-align:-.15em;margin-left:.3em;border-radius:10px;opacity:0;transform:scale(.3) rotate(-20deg);transition:opacity .2s,transform .4s cubic-bezier(.2,1.6,.4,1)}
 .icat.on{opacity:1;transform:rotate(-4deg)}
 .rbcat{position:absolute;z-index:4;left:44%;top:12%;width:15%;border-radius:12px;border:3px solid #fff;opacity:0;transform:scale(.3);transition:opacity .2s,transform .4s cubic-bezier(.2,1.6,.4,1)}
@@ -591,11 +623,11 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
     <i class="blk" style="left:75%;bottom:32%;width:10%;height:9%;background:#8e5bd8"></i>
     <i class="blk" style="left:62%;bottom:52%;width:6%;height:6%;background:#3fb5e6"></i>
     <div class="lava"></div>
-    <div class="av" id="av"><span class="tag">나 (직장인)</span><i class="h"></i><i class="al"></i><i class="ar"></i><i class="t"></i><i class="ll"></i><i class="lr"></i></div>
+    <div class="av dn" id="av"><span class="tag">나 (직장인)</span><b class="lg">L</b><b class="pc">✌</b><i class="h"></i><i class="al"></i><i class="ar"></i><i class="t"></i><i class="ll"></i><i class="lr"></i></div>
     <div class="hud rs" id="rs">R$ <em id="rsn">1,200</em></div>
     <div class="hud lb"><b><span>Players</span><span>💀</span></b><div><span>초딩123</span><span>2</span></div><div><span>obby_king</span><span>5</span></div><div class="me"><span>나 (어른)</span><span id="dc">46</span></div></div>
     <div class="hud chat" id="rchat"></div>
-    <div class="takel" id="takel"><div class="kids"><div class="kid" style="--sh:#e94b3c"><b>L</b><i class="h"></i><i class="al"></i><i class="ar"></i><i class="t"></i><i class="ll"></i><i class="lr"></i></div><div class="kid" style="--sh:#8e5bd8"><b>L</b><i class="h"></i><i class="al"></i><i class="ar"></i><i class="t"></i><i class="ll"></i><i class="lr"></i></div><div class="kid" style="--sh:#3fb5e6"><b>L</b><i class="h"></i><i class="al"></i><i class="ar"></i><i class="t"></i><i class="ll"></i><i class="lr"></i></div></div><div class="tl">L을 가져가!</div></div>
+    <div class="takel" id="takel"><div class="kids"><div class="kid dn" style="--sh:#e94b3c"><b class="lg">L</b><b class="pc">✌</b><i class="h"></i><i class="al"></i><i class="ar"></i><i class="t"></i><i class="ll"></i><i class="lr"></i></div><div class="kid dn" style="--sh:#8e5bd8"><b class="lg">L</b><b class="pc">✌</b><i class="h"></i><i class="al"></i><i class="ar"></i><i class="t"></i><i class="ll"></i><i class="lr"></i></div><div class="kid dn" style="--sh:#3fb5e6"><b class="lg">L</b><b class="pc">✌</b><i class="h"></i><i class="al"></i><i class="ar"></i><i class="t"></i><i class="ll"></i><i class="lr"></i></div></div><div class="tl" id="tlx">L을 가져가!</div><i class="fl"></i></div>
     <img class="rbcat" id="rbcat" src="img/cat/laugh.gif" alt="">
     <div class="rcap"><b>로블록스 고인물</b><small>초딩들 사이에서 1년 버팀</small></div>
     <img class="shot" src="img/roblox.png" alt="로블록스 플레이 화면" onerror="this.remove()">
@@ -808,12 +840,15 @@ const RC=[
   {u:'초딩123',c:'#7fd3ff',t:'ㅋㅋㅋ 아저씨 L을 가져가 L을 가져가',take:1}
 ];
 let bs=0;const brainSec=$('.rbx');
-const brainReset=()=>{bs=0;$('#rbcat').classList.remove('on');$('#rchat').innerHTML='';$('#av').classList.remove('dead');$('#dc').textContent='46';$('#rsn').textContent='1,200';$('#rs').classList.remove('broke');$('#takel').classList.remove('on')};
+let danceT=[];const scrEl=$('.rbx .scr'),LL=[1,'L을 가져가!','엘을 가져가! 엘을 가져가!'],MV=[LL,[2,'크림치즈 허니!','크림치즈 허니!'],LL,[3,'야채!','야채! 야채!'],LL,[4,'셀카!','셀카!']];
+function danceStop(){danceT.forEach(clearTimeout);danceT=[];scrEl.classList.remove('mv1','mv2','mv3','mv4')}
+function danceRun(){danceStop();MV.forEach(([m,t,v],i)=>danceT.push(setTimeout(()=>{scrEl.classList.remove('mv1','mv2','mv3','mv4');scrEl.classList.add('mv'+m);const x=$('#tlx');x.textContent=t;x.style.animation='none';void x.offsetWidth;x.style.animation='';speak(v,{force:1})},i*2300)))}
+const brainReset=()=>{bs=0;$('#rbcat').classList.remove('on');$('#rchat').innerHTML='';$('#av').classList.remove('dead');$('#dc').textContent='46';$('#rsn').textContent='1,200';$('#rs').classList.remove('broke');$('#takel').classList.remove('on');danceStop()};
 function brainStep(d){if(d<0)return false;if(bs>=RC.length)return false;const L=RC[bs++],p=document.createElement('p');
   p.innerHTML=L.sys?`<span class="sys">[시스템] ${esc(L.t)}</span>`:`<span class="u" style="color:${L.c}">[${esc(L.u)}]</span>${esc(L.t)}`;$('#rchat').append(p);
   speak(L.sys?L.t:`${L.u}. ${L.t}`);
   if(L.dead){$('#av').classList.add('dead');$('#dc').textContent='47';sfx('sfx/oof.mp3',vine);setTimeout(()=>$('#rbcat').classList.add('on'),500)}
-  if(L.take){$('#rbcat').classList.remove('on');$('#takel').classList.add('on');speak('엘을 가져가! 엘을 가져가!',{force:1});return true}
+  if(L.take){$('#rbcat').classList.remove('on');$('#takel').classList.add('on');$('#av').classList.remove('dead');danceRun();return true}
   if(L.broke){$('#rsn').textContent='-49,000원';$('#rs').classList.add('broke')}
   return true}
 
@@ -972,8 +1007,9 @@ function sShatter(){const a=ac();if(!a)return;const t=a.currentTime;sCrack();for
   const n=noise(.9),f=a.createBiquadFilter(),g=a.createGain();f.type='highpass';f.frequency.value=3000;env(g,t,.005,.35,.8);n.connect(f).connect(g).connect(a.destination);n.start(t)}
 function sVoice(){speak('りょういき、てんかい',{force:1,lang:'ja-JP',rate:.75,pitch:.6})}
 const T=(ms,f)=>timers.push(setTimeout(f,ms));
-function endDomain(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);raf=0;dom.classList.add('off');stopSpeak();
-  if(typeof fendOn!=='undefined'&&fendOn){fendOn=false;$('#fend').className='';document.body.classList.remove('fake');cur=FK;S[FK].scrollIntoView({behavior:'instant'});enter(S[FK])}}
+function endDomain(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);raf=0;dom.classList.add('off');if(dstate!=='done')stopSpeak();
+  goReal()}
+function goReal(){if(typeof fendOn==='undefined'||!fendOn)return;fendOn=false;$('#fend').className='';document.body.classList.remove('fake');cur=FK;S[FK].scrollIntoView({behavior:'instant'});enter(S[FK])}
 function domain(){
   timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);raf=0;shards=null;cracks=null;
   dom.classList.remove('off','clear','shk');dstate='wait';sizeV();seedV();last=0;
@@ -986,7 +1022,7 @@ function startSeq(){
   if(dstate!=='wait')return;dstate='run';$('#hint').style.display='none';ac();
   const mu=$('#mu');
   if(still){Object.assign(V,{rh:Math.min(W,H)*.24,rhT:Math.min(W,H)*.24,rev:DG,revT:DG,cor:1,corT:1,info:1});mu.classList.add('on');T(2500,endDomain);return}
-  /* 0) 지는 거에요? …이겨. */
+
   const O=-900,t=(ms,f)=>T(Math.max(0,ms+O),f);
   /* 1) 중력이 강해진다 */
   t(0,()=>{V.pullT=1.2;V.rhT=Math.min(W,H)*.03;sHum()});
@@ -1005,10 +1041,10 @@ function startSeq(){
   t(5750,()=>V.glitch=0);t(5950,()=>V.glitch=1);t(6060,()=>V.glitch=0);t(6250,()=>V.glitch=1);t(6340,()=>{V.glitch=0;mu.classList.remove('glitch')});
   t(6500,()=>{V.spdT=.03});
   /* 5) 클릭하면 깨진다 */
-  t(6900,()=>{dstate='break';const h=$('#hint');h.textContent='클릭해서 부수기';h.classList.add('brk');h.style.display=''});
+  t(6900,()=>{dstate='break'});
 }
 /* 클릭한 자리부터 금이 가고 산산조각 */
-function breakAt(x,y){if(dstate!=='break')return;dstate='done';$('#hint').style.display='none';sCrack();cracks=makeCracks(x,y);
+function breakAt(x,y){if(dstate!=='break')return;dstate='done';$('#hint').style.display='none';goReal();sCrack();cracks=makeCracks(x,y);
   dom.classList.remove('bigshk');void dom.offsetWidth;dom.classList.add('bigshk');
   T(420,()=>{sShatter();shatter(x,y)})
 }
@@ -1113,7 +1149,7 @@ function enter(el){if(el===lastEl)return;lastEl=el;const was=seen;cur=seen=S.ind
   if(el===tripSec&&was<cur){tripReset();tripStep(1)}
   {const k=bgFor(el);if(k)bgPlay(k);else if(el!==valoSec)bgStop()}
   if(el.classList.contains('end')){if(!bgMute)playBgm()}else if(!bgm.paused)stopBgm();
-  if(was!==cur&&NAR[cur]&&el!==sbrSec)say(NAR[cur]);
+  if(was!==cur&&NAR[cur]&&el!==sbrSec)say(NAR[cur]);else if(was!==cur&&!NAR[cur]){clearTimeout(capT);cap.classList.remove('on')}
   {const fk=document.body.classList.contains('fake'),i=fk?cur+1:cur-FK+1,n=fk?FK:S.length-FK;$('#cnt').innerHTML=`${i<1?'00':String(i).padStart(2,'0')} / ${String(n).padStart(2,'0')}<em>${LBL[secKey(el)]||''}</em>`;$('#prog').style.width=(Math.max(0,i)/n*100)+'%'}}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)enter(e.target)}),{root:deck,threshold:.6});
 S.forEach(s=>io.observe(s));
