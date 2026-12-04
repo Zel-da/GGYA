@@ -200,13 +200,13 @@ body.fake #grain,body.fake #leak,body.fake #spot,body.fake #vig{display:none}
 .mark .mkt{clip-path:inset(0 0 49.4% 0);transform-origin:50% 0}
 .mark .mkb{clip-path:inset(50% 0 0 0);transform-origin:50% 100%}
 /* 그루브: 112BPM. 박마다 무릎 바운스, 두 박에 한 번 골반이 앞뒤로 살짝 흔들림 */
-.stage.fin .mark{transform-origin:50% 100%;animation:mkbob .536s 1s infinite,mksway 1.072s 1s infinite}
-@keyframes mksway{0%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}25%{rotate:.9deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{rotate:0deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}75%{rotate:-.9deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}}
+.stage.fin .mark{transform-origin:50% 100%;animation:mkbob .536s 1s infinite,mksway 2.144s 1s infinite}
+@keyframes mksway{0%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}25%{rotate:.35deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{rotate:0deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}75%{rotate:-.35deg;animation-timing-function:cubic-bezier(.37,0,.63,1)}}
 .stage.fin .mark .mkt{animation:grvT 1.072s 1s infinite}
 .stage.fin .mark .mkb{animation:grvB 1.072s 1s infinite}
 @keyframes mkbob{0%{scale:1 1;translate:0 0;animation-timing-function:cubic-bezier(.2,.7,.3,1)}18%{scale:1.008 .978;translate:0 .6%;animation-timing-function:cubic-bezier(.4,0,.4,1)}60%{scale:.998 1.004;translate:0 -.5%;animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{scale:1 1;translate:0 0}}
-@keyframes grvT{0%{transform:skewX(0);animation-timing-function:cubic-bezier(.37,0,.63,1)}28%{transform:skewX(2deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{transform:skewX(.3deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}78%{transform:skewX(-1.4deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{transform:skewX(0)}}
-@keyframes grvB{0%{transform:skewX(0);animation-timing-function:cubic-bezier(.37,0,.63,1)}28%{transform:skewX(-2deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{transform:skewX(-.3deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}78%{transform:skewX(1.4deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{transform:skewX(0)}}
+@keyframes grvT{0%{transform:skewX(0deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}22%{transform:skewX(5.2deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}36%{transform:skewX(3.6deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{transform:skewX(0.4deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}72%{transform:skewX(-3deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}88%{transform:skewX(-0.8deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{transform:skewX(0deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}}
+@keyframes grvB{0%{transform:skewX(0deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}22%{transform:skewX(-5.2deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}36%{transform:skewX(-3.6deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{transform:skewX(-0.4deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}72%{transform:skewX(3deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}88%{transform:skewX(0.8deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{transform:skewX(0deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}}
 .stage.fin .inv{align-items:flex-start;text-align:left;padding-left:8vw}
 .stage.fin .big{font-size:clamp(110px,24vh,240px)}
 /* ── 엔딩 ── */
