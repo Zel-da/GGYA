@@ -227,6 +227,16 @@ body.fake #grain,body.fake #leak,body.fake #spot,body.fake #vig{display:none}
 .gx{position:absolute;inset:0;overflow:hidden}
 .scn{position:absolute;inset:0;display:none;align-items:center;justify-content:center;overflow:hidden}
 .scn.on{display:flex}
+.gpro{position:absolute;inset:0;z-index:28;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .7s}
+.gpro.on{opacity:1}
+.gpro .gk{font:400 clamp(11px,1.1vw,14px) "Anton",sans-serif;letter-spacing:.7em;color:#9a8a6a;opacity:0;transition:opacity 1s .2s,letter-spacing 2s}
+.gpro.on .gk{opacity:1;letter-spacing:.5em}
+.gpro .gln{width:0;height:1px;margin:18px 0 26px;background:linear-gradient(90deg,#0000,#d9b26a,#0000);transition:width 1.4s cubic-bezier(.65,0,.35,1) .2s}
+.gpro.on .gln{width:min(50vw,560px)}
+.gpro p{margin:0;font:700 clamp(28px,4.4vw,58px)/1.35 "Noto Serif KR",serif;color:#f5ecd8;letter-spacing:.5em;filter:blur(12px);opacity:0;text-shadow:0 0 30px #d9b26a55}
+.gpro.on p{animation:gproin 1.8s cubic-bezier(.16,1,.3,1) forwards}
+.gpro.on p:nth-of-type(2){animation-delay:.9s;color:#ffd98a}
+@keyframes gproin{to{filter:none;opacity:1;letter-spacing:.06em}}
 .gfl{position:absolute;inset:0;z-index:30;background:#fff;opacity:0;pointer-events:none}
 .gfl.go{animation:gflash .9s ease-out}
 @keyframes gflash{0%{opacity:1}100%{opacity:0}}
@@ -669,7 +679,7 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
     <div class="scn s4"><div class="rays"></div><div class="pt"><i style="--x:23.6%;--s:3.4px;--c:#ff9bf3;--t:3.70s;--dl:-0.45s"></i><i style="--x:2.0%;--s:5.2px;--c:#ff9bf3;--t:4.50s;--dl:-3.83s"></i><i style="--x:22.2%;--s:5.1px;--c:#ff9bf3;--t:4.45s;--dl:-4.13s"></i><i style="--x:26.2%;--s:6.8px;--c:#7ff7ff;--t:4.57s;--dl:-4.03s"></i><i style="--x:80.0%;--s:3.8px;--c:#ff9bf3;--t:3.22s;--dl:-4.34s"></i><i style="--x:96.1%;--s:6.4px;--c:#ff9bf3;--t:2.72s;--dl:-3.03s"></i><i style="--x:67.2%;--s:5.0px;--c:#7ff7ff;--t:3.12s;--dl:-1.40s"></i><i style="--x:94.5%;--s:6.3px;--c:#fff;--t:4.60s;--dl:-0.04s"></i><i style="--x:29.2%;--s:5.8px;--c:#ff9bf3;--t:4.62s;--dl:-2.54s"></i><i style="--x:41.4%;--s:5.4px;--c:#ff9bf3;--t:3.63s;--dl:-1.17s"></i><i style="--x:26.0%;--s:6.2px;--c:#7ff7ff;--t:2.62s;--dl:-3.13s"></i><i style="--x:28.0%;--s:5.1px;--c:#ff9bf3;--t:4.25s;--dl:-0.73s"></i><i style="--x:67.4%;--s:3.3px;--c:#7ff7ff;--t:4.09s;--dl:-2.21s"></i><i style="--x:18.4%;--s:4.7px;--c:#fff;--t:3.30s;--dl:-2.79s"></i><i style="--x:90.4%;--s:3.4px;--c:#7ff7ff;--t:4.27s;--dl:-1.39s"></i><i style="--x:58.2%;--s:6.4px;--c:#7ff7ff;--t:3.33s;--dl:-0.89s"></i><i style="--x:45.9%;--s:3.2px;--c:#fff;--t:2.71s;--dl:-4.82s"></i><i style="--x:28.6%;--s:5.7px;--c:#ff9bf3;--t:2.55s;--dl:-1.44s"></i><i style="--x:96.6%;--s:6.1px;--c:#ff9bf3;--t:4.65s;--dl:-4.35s"></i><i style="--x:68.0%;--s:3.3px;--c:#fff;--t:2.98s;--dl:-2.22s"></i><i style="--x:13.6%;--s:4.5px;--c:#7ff7ff;--t:3.33s;--dl:-0.05s"></i><i style="--x:4.5%;--s:3.7px;--c:#ff9bf3;--t:4.99s;--dl:-2.86s"></i><i style="--x:43.9%;--s:3.8px;--c:#7ff7ff;--t:2.78s;--dl:-0.31s"></i><i style="--x:73.7%;--s:5.4px;--c:#7ff7ff;--t:4.02s;--dl:-2.73s"></i><i style="--x:58.3%;--s:4.3px;--c:#7ff7ff;--t:2.81s;--dl:-2.65s"></i><i style="--x:77.4%;--s:4.6px;--c:#7ff7ff;--t:3.69s;--dl:-1.21s"></i><i style="--x:41.1%;--s:3.1px;--c:#ff9bf3;--t:3.61s;--dl:-3.24s"></i><i style="--x:42.8%;--s:3.9px;--c:#7ff7ff;--t:2.58s;--dl:-1.27s"></i></div><div class="pack">POCKET<br>MONSTER<br>CARDS</div>
       <div class="stage4"><div class="hcard"><div class="fc"><b>퇴근몬 ex</b><em>HP 999</em><div class="art">⚡</div><div class="sar">★★ SAR</div></div><div class="bk"></div></div>
       <div class="gres"><div class="rk">SAR</div><div class="st"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div><div class="gt">포켓몬 카드</div><div class="gv">SAR 10장+</div><div class="gs">보유 중 · 팔 생각 없음</div></div></div></div>
-    <div class="gfl"></div><div class="ghint">→ 다음 뽑기</div>
+    <div class="gpro"><div class="gk"></div><i class="gln"></i><p></p><p></p></div><div class="gfl"></div><div class="ghint">→ 다음 뽑기</div>
   </div>
 </section>
 
@@ -866,16 +876,24 @@ function battleStep(d){
 
 /* ── 뽑기 몰아보기: 들어오면 네 개가 차례로 ── */
 const gachaSec=$('.gacha');let gi=-1,gBusy=false,gT=[];
-const GX=[['s1','인형뽑기. N백만 원. 레전드 등급.'],['s2','가챠. 수백 회. 천장 찍고 또 돌렸습니다.'],['s3','이치방쿠지. 통털이 네 번. A상 확정.'],['s4','포켓몬 카드. SAR 10장 이상 보유 중.']];
+const GX=[['s1','인형뽑기. N백만 원. 레전드 등급.','SUMMON · 01 · 인형뽑기','운명을 집는 자여,','그 대가는 월급이다.'],
+  ['s2','가챠. 수백 회. 천장 찍고 또 돌렸습니다.','SUMMON · 02 · 가챠','출구는 없다.','천장만 있을 뿐.'],
+  ['s3','이치방쿠지. 통털이 네 번. A상 확정.','SUMMON · 03 · 이치방쿠지','남은 건 전부,','통째로 가져간다.'],
+  ['s4','포켓몬 카드. SAR 10장 이상 보유 중.','SUMMON · 04 · 포켓몬 카드','이 한 장을 위해','수백 팩을 찢었다.']];
+const gpro=gachaSec.querySelector('.gpro');
 function gClear(){gT.forEach(clearTimeout);gT=[]}
 function gScene(i){gClear();gi=i;gBusy=true;gachaSec.classList.remove('idle');const G=(ms,f)=>gT.push(setTimeout(f,ms));
   gachaSec.querySelectorAll('.scn').forEach(x=>x.className='scn '+x.classList[1]);const sc=gachaSec.querySelector('.'+GX[i][0]);
-  const fl=gachaSec.querySelector('.gfl');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
-  sc.classList.add('on');const ch=i===1?1300:900,rv=i===1?3000:i===0?2700:i===3?2300:2600;
+  const fl=gachaSec.querySelector('.gfl');
+  gpro.querySelector('.gk').textContent=GX[i][2];const [p1,p2]=gpro.querySelectorAll('p');p1.textContent=GX[i][3];p2.textContent=GX[i][4];
+  gpro.classList.remove('on');void gpro.offsetWidth;gpro.classList.add('on');speak(GX[i][3]+' '+GX[i][4],{force:1,rate:.85,pitch:.7});
+  const P=3600,ch=P+(i===1?1300:900),rv=P+(i===1?3000:i===0?2700:i===3?2300:2600);
+  G(P-500,()=>gpro.classList.remove('on'));
+  G(P-300,()=>sc.classList.add('on'));
   G(ch,()=>sc.classList.add('chg'));
   G(rv,()=>{fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');sc.classList.add('rev');speak(GX[i][1],{force:1})});
   G(rv+1600,()=>{gBusy=false;if(i<GX.length-1)gachaSec.classList.add('idle')})}
-function gReveal(){gClear();const sc=gachaSec.querySelector('.'+GX[gi][0]);sc.classList.add('chg','rev');speak(GX[gi][1],{force:1});gBusy=false;if(gi<GX.length-1)gachaSec.classList.add('idle')}
+function gReveal(){gClear();gpro.classList.remove('on');const sc=gachaSec.querySelector('.'+GX[gi][0]);sc.classList.add('on','chg','rev');speak(GX[gi][1],{force:1});gBusy=false;if(gi<GX.length-1)gachaSec.classList.add('idle')}
 function gachaStep(d){if(d<0)return false;if(gBusy){gReveal();return true}if(gi<GX.length-1){gScene(gi+1);return true}return false}
 const gachaRun=()=>{gScene(0)};
 
@@ -1175,7 +1193,7 @@ const NAR=[
   '올해 영수증입니다. 회사 다니고, 유튜브 릴스 웹툰 보고, 치이카와 사고, 인형뽑기에 돈 꽂고, 운전면허 따서 현재까지 무사고 운전하고, 배달 시키고, 로블록스까지. 합계는 인생 1년. 환불 불가.',
   '다음은 발로란트 티어 공개. 두구두구두구…',
   '',
-  '뽑기 결산. 확률 낮은 것만 모았습니다.',
+  '',
   '웹툰입니다. 쿠키는 한 달에 300개 이상 씁니다. 이번 달 추천작은 회귀수선전. 나는, 문명사회에서 온 지구인이다. 꼭 보세요.',
   '',
   '그리고 로블록스. 다 큰 직장인이 초딩들 사이에서 버텨봤습니다.',
@@ -1250,7 +1268,7 @@ function enter(el){if(el===lastEl)return;lastEl=el;const was=seen;cur=seen=S.ind
   if(el===battleSec&&was<cur){battleReset();battleStep(1)}
   if(el===stage&&was<cur)showAw(0);
   if(el===valoSec)valoRun();
-  if(el===gachaSec)gachaRun();
+  if(el===gachaSec)gachaRun();else gClear();
   if(el.classList.contains('wtn')&&was!==cur){const qs=[...document.querySelectorAll('#wtq p')];qs.forEach(q=>q.classList.remove('on'));qs.forEach((q,i)=>setTimeout(()=>q.classList.add('on'),1400+i*1300));const ph=el.querySelector('.scrn');if(ph)el.querySelector('.strip').style.setProperty('--ph',ph.clientHeight+'px')}
   if(el===sbrSec){sbrSec.classList.remove('stop');sbrStart();if(was!==cur)sbroRun()}else{sbrStop();if(sbroOn){sbroT.forEach(clearTimeout);sbroOn=false;$('#sbro').className='sbro'}}
   if(el===brainSec&&was<cur)brainReset();
