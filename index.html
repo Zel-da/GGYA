@@ -106,7 +106,16 @@ nav .pb i{transition:width .8s cubic-bezier(.76,0,.24,1)}
 .whd h2 small{font-size:.6em;color:#666;font-weight:400}
 .wsec{margin:18px 0 0;font:700 17px "Noto Sans KR",sans-serif;letter-spacing:0}
 .wkpi.w4{grid-template-columns:repeat(4,1fr)}
-.corp .wtb{margin-top:12px;font-size:clamp(12px,1.15vw,14px)}.corp .wtb td{padding:7px 10px}.corp .wtb td:nth-child(2){text-align:left;width:auto}.corp .wtb td:first-child{width:110px;font-weight:700}.corp .wtb td:last-child{font-family:inherit;color:#666;width:180px}
+.corp .wtb{margin-top:12px;font-size:clamp(12px,1.15vw,14px)}.corp .wtb td{padding:7px 10px}.corp .wtb td:nth-child(2){text-align:left;width:auto}.tm .wtb{margin-top:14px;font-size:clamp(12px,1.15vw,14px)}.tm .wtb td{padding:7px 10px}.tm .wtb td:first-child{width:120px;font-weight:700;white-space:nowrap}.tm .wtb td:nth-child(2){width:80px;text-align:center}.tm .wtb td:last-child{font-family:inherit}.corp .wtb td:first-child{width:110px;font-weight:700}.corp .wtb td:last-child{font-family:inherit;color:#666;width:180px}
+.org{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0 8px}
+.org .ob{min-width:150px;padding:10px 18px;border:1px solid #888;background:#fafafa;text-align:center;font-size:14px;line-height:1.4}
+.org .ob b{display:block;font-size:16px}
+.org .ob small{color:#666}
+.org .ob.nw{border-style:dashed;color:#555;background:#fff}
+.org .vl{width:1px;height:18px;background:#888}
+.org .row{display:flex;gap:28px;position:relative;padding-top:18px}
+.org .row::before{content:"";position:absolute;top:0;left:calc(75px);right:calc(75px);height:1px;background:#888}
+.org .row .ob{position:relative}.org .row .ob::before{content:"";position:absolute;left:50%;top:-18px;width:1px;height:18px;background:#888}
 .wcat td:first-child{width:96px;font-weight:700}.wcat td:nth-child(3){font-family:inherit}.wcat td:last-child{font-size:.88em;color:#555}
 main{scrollbar-width:none}main::-webkit-scrollbar{display:none}
 body.fake main{overflow:hidden}
@@ -601,7 +610,7 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
 
 <section class="s work corp">
   <div class="wsheet">
-    <div class="whd"><h2>2026년 연간 결산 보고</h2><span>문서번호 2026-결산-001 · 작성: 나 · 1 / 2</span></div>
+    <div class="whd"><h2>2026년 연간 결산 보고</h2><span>문서번호 2026-결산-001 · 작성: 나 · 1 / 3</span></div>
     <h3 class="wsec">1. 근무 현황</h3>
     <div class="wkpi w4"><div><small>근무 기간</small><b>2026.01 – 12</b></div><div><small>출근</small><b>약 240일</b></div><div><small>국내 출장 (화성)</small><b>30일+</b></div><div><small>해외 출장 (베트남)</small><b>2회</b></div></div>
     <table class="wtb"><tr><th>구분</th><th>내용</th><th>비고</th></tr>
@@ -616,10 +625,27 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
 
 <section class="s work">
   <div class="wsheet">
-    <div class="whd"><h2>2. 업무 실적 <small>(GitHub 기준)</small></h2><span>2026 연간 결산 보고 · 2 / 2</span></div>
+    <div class="whd"><h2>2. 업무 실적 <small>(GitHub 기준)</small></h2><span>2026 연간 결산 보고 · 2 / 3</span></div>
     <div class="wkpi"><div><small>신규 업무 프로젝트</small><b data-n="27" data-suf="건">27건</b></div><div><small>GitHub 기여 (2026)</small><b data-n="1257" data-suf="회">1,257회</b></div><div><small>최다 월</small><b>11월 (7건)</b></div></div>
     <div class="wch"><div class="wb"><i style="height:29%"></i><b>2</b><span>1월</span></div><div class="wb"><i style="height:14%"></i><b>1</b><span>2월</span></div><div class="wb"><i style="height:0%"></i><b>0</b><span>3월</span></div><div class="wb"><i style="height:57%"></i><b>4</b><span>4월</span></div><div class="wb"><i style="height:29%"></i><b>2</b><span>5월</span></div><div class="wb"><i style="height:14%"></i><b>1</b><span>6월</span></div><div class="wb"><i style="height:57%"></i><b>4</b><span>7월</span></div><div class="wb"><i style="height:14%"></i><b>1</b><span>8월</span></div><div class="wb"><i style="height:43%"></i><b>3</b><span>9월</span></div><div class="wb"><i style="height:29%"></i><b>2</b><span>10월</span></div><div class="wb"><i style="height:100%"></i><b>7</b><span>11월</span></div><div class="wb"><i style="height:0%"></i><b>0</b><span>12월</span></div></div>
     <table class="wtb wcat"><tr><th>분야</th><th>건수</th><th>주요 내용</th><th>저장소</th></tr><tr><td>사내 메신저</td><td>5</td><td>사내 메신저 개발 · v2 개편 · 음성인식(STT)</td><td>soosantalk · susantog-V20 · soosan-talk-ver2 · soosan-talk-ver2.0 · soosantalk-stt</td></tr><tr><td>ERP · 데이터</td><td>8</td><td>ERP 대시보드 · AI 조회 · 근태 현황 · 장기재고 · 조직 데이터</td><td>ERP-Dashboard · ERPAI · unierpS · Data-Dashboard · SOOSAN-DB · soosan-org-data · SOOSAN_Check_DB · SOOSAN-longterminventory</td></tr><tr><td>AI · 자동화</td><td>3</td><td>사내 규정 RAG 챗봇 · OCR · 코드 변환</td><td>chatbot · OCR_EU · Code-Transformer</td></tr><tr><td>품질 · A/S</td><td>3</td><td>품질문서 전자결재 · A/S 관리</td><td>soosan-qateam · QA_AS · soosan_A-S</td></tr><tr><td>영업</td><td>2</td><td>영업관리 표준 프로그램(CRM) · 대리점 웹</td><td>soosan-CRM · DealerWeb</td></tr><tr><td>기타</td><td>6</td><td>QR · DX 허브 외</td><td>SSQR · SSC · DX-Hub · DT-SS-YJ · soosan-tra · soosan-IPSYT</td></tr></table>
+  </div>
+</section>
+
+<section class="s work tm">
+  <div class="wsheet">
+    <div class="whd"><h2>3. 팀 현황</h2><span>2026 연간 결산 보고 · 3 / 3</span></div>
+    <div class="wkpi"><div><small>현재 인원</small><b>2명</b></div><div><small>신규 합류 (IPP 실습)</small><b>+2명</b></div><div><small>합류 후 인원</small><b>4명</b></div></div>
+    <div class="org">
+      <div class="ob"><b>부장님</b><small>팀장</small></div><i class="vl"></i>
+      <div class="ob"><b>나</b><small>사원</small></div><i class="vl"></i>
+      <div class="row"><div class="ob nw"><b>IPP 실습생 A</b><small>합류 예정</small></div><div class="ob nw"><b>IPP 실습생 B</b><small>합류 예정</small></div></div>
+    </div>
+    <table class="wtb"><tr><th>구분</th><th>인원</th><th>비고</th></tr>
+      <tr><td>부장</td><td>1</td><td>팀장</td></tr>
+      <tr><td>사원</td><td>1</td><td>나</td></tr>
+      <tr><td>IPP 실습생</td><td>2</td><td>신규 합류 예정</td></tr>
+    </table>
   </div>
 </section>
 
@@ -784,7 +810,7 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
 </main>
 <div id="cap" role="status" aria-live="polite"></div><div id="toast"></div><div id="catpop" aria-hidden="true"></div><div id="bigtx" aria-hidden="true"></div>
 <div id="vig"></div><div id="leak"></div><div id="spot"></div><div id="wipe"><i class="w1"></i><i class="w3"></i><i class="w2"></i></div><div id="grain"></div>
-<nav><span id="cnt">01 / 02</span><div class="pb"><i id="prog"></i></div></nav>
+<nav><span id="cnt">01 / 03</span><div class="pb"><i id="prog"></i></div></nav>
 
 <script>
 {
@@ -1193,6 +1219,7 @@ function bgFor(el){for(const [c,k] of SEC_BG)if(el.classList.contains(c))return 
 const NAR=[
   '2026년 연간 결산 보고를 시작하겠습니다. 1번, 근무 현황입니다. 올해 약 240일 출근했고, 화성 사업장 출장 30일 이상, 베트남 출장 두 번입니다.',
   '2번, 업무 실적입니다. 올해 회사 프로젝트 27개 만들었습니다. 메신저, ERP, 데이터, AI, 품질, 영업 쪽입니다.',
+  '3번, 팀 현황입니다. 현재 우리 팀은 부장님 포함, 저까지 두 명입니다. 여기에 IPP 실습생 두 명이 새로 들어올 예정입니다.',
   '지금부터 제 2026년 결산을 시작하겠습니다. 저는 한마디도 안 합니다. 얘가 다 합니다.',
   '올해 영수증입니다. 회사 다니고, 유튜브 릴스 웹툰 보고, 치이카와 사고, 인형뽑기에 돈 꽂고, 운전면허 따서 현재까지 무사고 운전하고, 배달 시키고, 로블록스까지. 합계는 인생 1년. 환불 불가.',
   '다음은 발로란트 티어 공개. 두구두구두구…',
@@ -1240,7 +1267,7 @@ function bigText(t){const e=$('#bigtx');e.textContent=t;e.style.fontSize=`min(${
 const deck=$('#deck'),S=[...document.querySelectorAll('.s')];
 const battleSec=$('.battle');
 let cur=0,seen=0;
-const FK=2;let fendOn=false;
+const FK=3;let fendOn=false;
 function fendRun(){if(fendOn)return;fendOn=true;const f=$('#fend'),Tf=(ms,fn)=>setTimeout(fn,ms);f.className='on';stopSpeak();say('이상으로 2026년 결산 보고를 마치겠습니다. 끝입니다. 감사합니다.');
   Tf(5200,()=>{cap.classList.remove('on');f.classList.add('dark')});
   Tf(6600,()=>{f.classList.add('q');speak('정말, 끝인 거에요?',{force:1,rate:.9})});
