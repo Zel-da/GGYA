@@ -439,14 +439,6 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
 #hint.brk{color:#e8eeff;font-size:15px;letter-spacing:.5em;text-shadow:0 0 14px #8fa6ff}
 #hint{position:absolute;left:0;right:0;bottom:12vh;text-align:center;font-size:13px;letter-spacing:.4em;color:#ffffff66;animation:breathe 2.4s ease-in-out infinite;z-index:2}
 @keyframes breathe{50%{opacity:.35}}
-#qa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.2vh;z-index:3;pointer-events:none;text-align:center}
-#qa p{margin:0;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
-#qa p.on{opacity:1;transform:none}
-#qa .q{font-size:clamp(16px,2.2vw,24px);color:#8d93a8;letter-spacing:.12em}
-#qa .q small{display:block;font-size:.55em;letter-spacing:.3em;margin-top:.6em;color:#5d6278}
-#qa .a{font-size:clamp(44px,7vw,92px);font-weight:900;color:#fff;letter-spacing:.06em;text-shadow:0 0 30px #7d8fff88}
-#qa .a small{display:block;font-size:.2em;font-weight:500;letter-spacing:.4em;margin-top:.8em;color:#aab4ff}
-#qa.out p{opacity:0;transition:opacity .4s}
 #sub{position:absolute;left:0;right:0;bottom:16vh;text-align:center;font-size:clamp(14px,1.8vw,18px);letter-spacing:.5em;color:#c9d3ff;opacity:0;transition:opacity .5s;z-index:2;text-shadow:0 0 12px #000}
 #sub.on{opacity:.9}
 #sub b{display:block;font:400 clamp(30px,5vw,60px)/1.1 "Yuji Syuku",serif;letter-spacing:.3em;color:#fff;margin-bottom:12px}
@@ -482,7 +474,6 @@ nav .pb i{display:block;height:100%;width:0;background:#222;transition:width .3s
   <canvas id="void"></canvas>
   <div id="flash"></div>
   <div id="mu"><span>無<i>무</i></span><span>量<i>료</i></span><span>空<i>쿠</i></span><span>処<i>쇼</i></span></div><div id="rings"></div>
-  <div id="qa"><p class="q">“지는 거에요?”<small>WOULD YOU LOSE?</small></p><p class="a">…이겨.<small>NAH, I'D WIN.</small></p></div>
   <div id="sub"><b>領域展開</b><span>료이키 텐카이</span></div>
   <div id="hint">아무 키나 눌러 영역 전개</div>
   <button id="skip" type="button">건너뛰기</button>
@@ -988,7 +979,7 @@ function domain(){
   dom.classList.remove('off','clear','shk');dstate='wait';sizeV();seedV();last=0;
   Object.assign(V,{rh:Math.min(W,H)*.012,rhT:Math.min(W,H)*.012,rev:0,revT:0,cor:0,corT:0,pull:.35,pullT:.35,spd:1,spdT:1,info:0,glitch:0});
   cx.fillStyle='#000';cx.fillRect(0,0,W,H);
-  const mu=$('#mu');mu.className='';mu.style.opacity='';mu.querySelectorAll('span').forEach(x=>x.classList.remove('on'));$('#rings').innerHTML='';$('#hint').classList.remove('brk');$('#hint').textContent='아무 키나 눌러 영역 전개';$('#sub').classList.remove('on');$('#hint').style.display='';$('#qa').className='';$('#qa').querySelectorAll('p').forEach(p=>p.classList.remove('on'));$('#flash').classList.remove('go');
+  const mu=$('#mu');mu.className='';mu.style.opacity='';mu.querySelectorAll('span').forEach(x=>x.classList.remove('on'));$('#rings').innerHTML='';$('#hint').classList.remove('brk');$('#hint').textContent='아무 키나 눌러 영역 전개';$('#sub').classList.remove('on');$('#hint').style.display='';$('#flash').classList.remove('go');
   raf=requestAnimationFrame(frame);
 }
 function startSeq(){
@@ -996,10 +987,7 @@ function startSeq(){
   const mu=$('#mu');
   if(still){Object.assign(V,{rh:Math.min(W,H)*.24,rhT:Math.min(W,H)*.24,rev:DG,revT:DG,cor:1,corT:1,info:1});mu.classList.add('on');T(2500,endDomain);return}
   /* 0) 지는 거에요? …이겨. */
-  const O=3000,t=(ms,f)=>T(ms+O,f),qa=$('#qa'),[q,a]=qa.querySelectorAll('p');
-  T(80,()=>q.classList.add('on'));
-  T(1400,()=>{a.classList.add('on');sfx('sfx/win.mp3',sCrack)});
-  T(2700,()=>qa.classList.add('out'));
+  const O=-900,t=(ms,f)=>T(Math.max(0,ms+O),f);
   /* 1) 중력이 강해진다 */
   t(0,()=>{V.pullT=1.2;V.rhT=Math.min(W,H)*.03;sHum()});
   /* 2) 료이키 텐카이 */
@@ -1092,7 +1080,7 @@ function fendRun(){if(fendOn)return;fendOn=true;const f=$('#fend'),Tf=(ms,fn)=>s
   Tf(5200,()=>{cap.classList.remove('on');f.classList.add('dark')});
   Tf(6600,()=>{f.classList.add('q');speak('정말, 끝인 거에요?',{force:1,rate:.9})});
   Tf(9200,()=>{f.classList.add('a');speak('아니.',{force:1,rate:.85,pitch:.7})});
-  Tf(10600,()=>{domain();startSeq();Tf(700,()=>{f.className=''})})}
+  Tf(10600,()=>{dom.style.transition='none';domain();startSeq();void dom.offsetWidth;Tf(400,()=>{f.className='';dom.style.transition=''})})}
 let wiping=false;const wipe=$('#wipe');
 const go=i=>{const n=Math.max(0,Math.min(S.length-1,i));if(n===cur)return;
   if(still||document.body.classList.contains('fake')){cur=n;S[n].scrollIntoView({behavior:'instant'});enter(S[n]);return}
